@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cavale — FPS d'arène gratuit</title>
+<meta name="description" content="Cavale : FPS d'arène nerveux et gratuit, l'Unité contre la Résistance. Du 1 contre 1 au 5 contre 5, parties en ligne jusqu'à 10 joueurs. Par Tommy Studio.">
+<meta property="og:title" content="Cavale — FPS d'arène gratuit">
+<meta property="og:description" content="L'Unité contre la Résistance. Du 1v1 au 5v5, parties en ligne jusqu'à 10 joueurs, rangs, éditeur de maps.">
+<meta property="og:image" content="img/les-pins.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0f1c;
+    --panel: #121831;
+    --line: #232c4d;
+    --text: #e8ecf6;
+    --dim: #9aa4c2;
+    --blue: #3b7aff;
+    --orange: #ff8a29;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 Inter, system-ui, sans-serif;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+  /* En-tête */
+  header.top { position: sticky; top: 0; z-index: 10; background: rgba(11, 15, 28, .82); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; align-items: center; gap: 14px; height: 62px; }
+  header.top img { width: 34px; height: 34px; }
+  header.top .brand { font-family: "Archivo Black", sans-serif; letter-spacing: .06em; font-size: 20px; text-decoration: none; }
+  header.top nav { margin-left: auto; display: flex; gap: 22px; font-weight: 600; font-size: 15px; }
+  header.top nav a { text-decoration: none; color: var(--dim); }
+  header.top nav a:hover { color: var(--text); }
+
+  /* Accroche */
+  .hero { position: relative; min-height: 78vh; display: grid; align-items: end; overflow: hidden; }
+  .hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,15,28,.15) 0%, rgba(11,15,28,.55) 55%, var(--bg) 100%); }
+  .hero .wrap { position: relative; z-index: 1; padding-bottom: 64px; padding-top: 120px; }
+  h1 { font-family: "Archivo Black", sans-serif; font-size: clamp(64px, 13vw, 150px); line-height: .9; margin: 0; letter-spacing: .02em; text-shadow: 0 6px 30px rgba(0,0,0,.5); }
+  .camps { font-size: clamp(18px, 2.6vw, 26px); font-weight: 700; margin: 14px 0 26px; }
+  .camps .u { color: #7aa5ff; } .camps .r { color: var(--orange); } .camps .vs { color: var(--dim); font-weight: 400; }
+  .cta { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 12px; padding: 16px 26px; border-radius: 12px; font-weight: 700; font-size: 18px; text-decoration: none; transition: transform .12s, box-shadow .12s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.main { background: linear-gradient(135deg, var(--blue), #5b8cff); color: #fff; box-shadow: 0 10px 30px rgba(59,122,255,.35); }
+  .btn.ghost { border: 1px solid var(--line); background: rgba(18,24,49,.7); }
+  .btn svg { width: 22px; height: 22px; }
+  .meta { color: var(--dim); font-size: 14px; }
+
+  /* Sections */
+  section { padding: 72px 0; }
+  h2 { font-family: "Archivo Black", sans-serif; font-size: clamp(28px, 4vw, 40px); margin: 0 0 10px; letter-spacing: .01em; }
+  .lead { color: var(--dim); max-width: 680px; margin: 0 0 36px; font-size: 17px; }
+  .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .card h3 { margin: 0 0 6px; font-size: 18px; }
+  .card p { margin: 0; color: var(--dim); font-size: 15px; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 3px 9px; border-radius: 99px; margin-bottom: 10px; background: rgba(59,122,255,.15); color: #8fb2ff; }
+  .tag.o { background: rgba(255,138,41,.15); color: #ffae6b; }
+
+  /* Galerie */
+  .shots { display: grid; gap: 14px; grid-template-columns: repeat(2, 1fr); }
+  .shots figure { margin: 0; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--panel); }
+  .shots img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
+  .shots figcaption { padding: 10px 14px; color: var(--dim); font-size: 14px; }
+
+  /* Installation */
+  ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  ol.steps li { counter-increment: s; position: relative; padding: 18px 20px 18px 64px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+  ol.steps li::before { content: counter(s); position: absolute; left: 18px; top: 16px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; background: var(--blue); color: #fff; }
+  ol.steps strong { color: var(--text); }
+  ol.steps span { color: var(--dim); }
+  .ranks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .ranks b { font-size: 13px; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--line); }
+
+  .download { text-align: center; background: radial-gradient(800px 300px at 50% 0%, rgba(59,122,255,.18), transparent), var(--panel); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .download .cta { justify-content: center; }
+
+  footer { padding: 36px 0 48px; color: var(--dim); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; }
+
+  @media (max-width: 720px) {
+    header.top nav { display: none; }
+    .shots { grid-template-columns: 1fr; }
+    .hero { min-height: 88vh; }
+    .btn { width: 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <img src="img/icone.png" alt="">
+    <a class="brand" href="#">CAVALE</a>
+    <nav>
+      <a href="#jeu">Le jeu</a>
+      <a href="#images">Images</a>
+      <a href="#installer">Installer</a>
+      <a href="#telecharger">Télécharger</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <img src="img/les-pins.jpg" alt="Une partie du Casse dans le quartier des Pins">
+  <div class="wrap">
+    <h1>CAVALE</h1>
+    <p class="camps"><span class="u">L'Unité</span> <span class="vs">contre</span> <span class="r">la Résistance</span></p>
+    <div class="cta">
+      <a class="btn main" href="https://github.com/thoomaslef/cavale/releases/latest/download/Cavale-windows.zip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>
+        Télécharger pour Windows
+      </a>
+      <span class="meta">Gratuit · version <span class="ver">0.6.0</span> · 72 Mo · Windows 10 / 11</span>
+    </div>
+  </div>
+</div>
+
+<section id="jeu">
+  <div class="wrap">
+    <h2>Un FPS d'arène, nerveux, sans pay-to-win</h2>
+    <p class="lead">Sauter, planer, sprinter, rebondir sur les murs : tout se joue à l'adresse. Chaque arme dépend du sol sous tes pieds, et la boutique ne vend que des tenues. Les deux camps sont strictement à égalité.</p>
+    <div class="grid">
+      <div class="card"><span class="tag">1 contre 1</span><h3>Règlement de comptes</h3><p>Duel à 3 vies et 5 roquettes, pendant que le gaz lacrymo referme l'arène. Premier à 11.</p></div>
+      <div class="card"><span class="tag">2 contre 2</span><h3>Binômes</h3><p>Contrôle de la map : Donuts, gilets pare-balles, Railgun, Katana, canon Arc à ramasser.</p></div>
+      <div class="card"><span class="tag">3 contre 3</span><h3>Évasion</h3><p>Un attaquant surarmé contre trois gardiens : il doit atteindre le poteau avant la fin.</p></div>
+      <div class="card"><span class="tag o">5 contre 5</span><h3>Le Casse</h3><p>Bombe, deux sites, rôles et armes à feu, headshots, utilitaires propres à chaque camp.</p></div>
+      <div class="card"><span class="tag o">5 contre 5</span><h3>Descente</h3><p>L'Unité perquisitionne les planques, la Résistance doit tenir 80 secondes.</p></div>
+      <div class="card"><span class="tag">Libre</span><h3>Académie</h3><p>Chacun pour soi contre des bots, pour s'entraîner aux sauts et à la visée.</p></div>
+    </div>
+
+    <div class="grid" style="margin-top:18px">
+      <div class="card"><h3>Parties en ligne</h3><p>Héberge une partie publique ou rejoins celle d'un inconnu, jusqu'à 10 joueurs. Des bots complètent les places libres.</p></div>
+      <div class="card"><h3>Rangs</h3><p>+1 réputation par victoire, −1 par défaite ou abandon.</p>
+        <div class="ranks">
+          <b style="color:#cc8047">Bronze</b><b style="color:#c7d1e0">Argent 3</b><b style="color:#ffcc40">Or 10</b><b style="color:#73e6d9">Platine 25</b><b style="color:#8cbfff">Diamant 50</b><b style="color:#40e680">Émeraude 100</b><b style="color:#b35aff">Secrets 500</b>
+        </div></div>
+      <div class="card"><h3>Éditeur de maps</h3><p>Construis tes arènes bloc par bloc, avec maisons, décors et modèles prêts à poser. Elles s'envoient toutes seules à tes amis.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="images" style="padding-top:0">
+  <div class="wrap">
+    <h2>Images</h2>
+    <p class="lead">Captures du jeu, sur quatre maps.</p>
+    <div class="shots">
+      <figure><img src="img/les-pins.jpg" alt="Le Casse aux Pins" loading="lazy"><figcaption>Le Casse · Les Pins</figcaption></figure>
+      <figure><img src="img/jardins.jpg" alt="Fumigène dans les jardins des Pins" loading="lazy"><figcaption>Le Casse · fumigène dans les jardins</figcaption></figure>
+      <figure><img src="img/cratere.jpg" alt="Règlement de comptes au Cratère, le gaz approche" loading="lazy"><figcaption>Règlement de comptes · Cratère, le gaz approche</figcaption></figure>
+      <figure><img src="img/carrefour.jpg" alt="Binômes au Carrefour" loading="lazy"><figcaption>Binômes · Carrefour</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="installer" style="padding-top:0">
+  <div class="wrap">
+    <h2>Installer et jouer</h2>
+    <p class="lead">Pas d'installation : on dézippe et on lance.</p>
+    <ol class="steps">
+      <li><strong>Télécharge le zip et dézippe-le</strong> <span>(clic droit → Extraire tout).</span></li>
+      <li><strong>Lance Cavale.exe.</strong> <span>Si Windows affiche « Windows a protégé votre ordinateur », clique sur « Informations complémentaires » puis « Exécuter quand même » : c'est normal pour un petit jeu indépendant non signé.</span></li>
+      <li><strong>Choisis ton pseudo</strong> <span>et lance une partie contre des bots, ou va dans « Jouer entre amis » pour rejoindre une partie en ligne.</span></li>
+      <li><strong>Pour héberger :</strong> <span>la première fois, Windows demande l'accès au réseau : coche « Réseaux privés » et « Réseaux publics ». Le jeu ouvre le port de ta box tout seul (UPnP) ; sinon, ouvre le port 24680 en UDP vers ton PC.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="telecharger" class="download">
+  <div class="wrap">
+    <h2>Prêt à cavaler ?</h2>
+    <p class="lead" style="margin:0 auto 26px">Gratuit, sans compte, sans publicité. Tous les joueurs d'une partie doivent avoir la même version.</p>
+    <div class="cta">
+      <a class="btn main" href="https://github.com/thoomaslef/cavale/releases/latest/download/Cavale-windows.zip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>
+        Télécharger Cavale <span class="ver">0.6.0</span>
+      </a>
+      <a class="btn ghost" href="https://github.com/thoomaslef/cavale/releases">Toutes les versions</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Cavale · un jeu <a href="https://www.tommy-studio.pro">Tommy Studio</a></span>
+    <span>Personnages et décors : Quaternius (CC0) · Bâtiments : Kenney (CC0) · Armes et tenues : Meshy AI · Moteur : Godot</span>
+  </div>
+</footer>
+
+</body>
+</html>
