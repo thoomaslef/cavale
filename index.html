@@ -7,7 +7,12 @@
 <meta name="description" content="Cavale : FPS d'arène nerveux et gratuit, l'Unité contre la Résistance. Du 1 contre 1 au 5 contre 5, parties en ligne jusqu'à 10 joueurs. Par Tommy Studio.">
 <meta property="og:title" content="Cavale — FPS d'arène gratuit">
 <meta property="og:description" content="L'Unité contre la Résistance. Du 1v1 au 5v5, parties en ligne jusqu'à 10 joueurs, rangs, éditeur de maps.">
-<meta property="og:image" content="img/les-pins.jpg">
+<meta property="og:image" content="https://cavale-nine.vercel.app/img/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://cavale-nine.vercel.app/img/partage.jpg">
+<link rel="icon" type="image/png" href="img/icone.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -56,6 +61,28 @@
   .btn.ghost { border: 1px solid var(--line); background: rgba(18,24,49,.7); }
   .btn svg { width: 22px; height: 22px; }
   .meta { color: var(--dim); font-size: 14px; }
+  h1.logo { line-height: 0; }
+  h1.logo img { width: min(640px, 92vw); height: auto; filter: drop-shadow(0 10px 30px rgba(0,0,0,.55)); }
+
+  /* Les deux camps */
+  .camps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .camp { position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); min-height: 420px; display: flex; align-items: flex-end; }
+  .camp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+  .camp::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(11,15,28,.92) 100%); }
+  .camp div { position: relative; z-index: 1; padding: 22px; }
+  .camp h3 { font-family: "Archivo Black", sans-serif; font-size: 28px; margin: 0 0 6px; }
+  .camp.u h3 { color: #7aa5ff; } .camp.r h3 { color: var(--orange); }
+  .camp p { margin: 0; color: #d7dcea; }
+
+  /* Les maps */
+  .maps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .maps figure { margin: 0; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--panel); }
+  .maps img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; transition: transform .3s; }
+  .maps figure:hover img { transform: scale(1.04); }
+  .maps figcaption { padding: 10px 14px; font-weight: 700; } .maps figcaption span { color: var(--dim); font-weight: 400; font-size: 14px; }
+  .rang-imgs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .rang-imgs figure { margin: 0; text-align: center; font-size: 12px; color: var(--dim); width: 58px; }
+  .rang-imgs img { width: 52px; height: 52px; display: block; margin: 0 auto 2px; }
 
   /* Sections */
   section { padding: 72px 0; }
@@ -93,6 +120,8 @@
     header.top nav { display: none; }
     .shots { grid-template-columns: 1fr; }
     .hero { min-height: 88vh; }
+    .camps-grid, .maps { grid-template-columns: 1fr; }
+    .camp { min-height: 360px; }
     .btn { width: 100%; justify-content: center; }
   }
 </style>
@@ -105,6 +134,8 @@
     <a class="brand" href="#">CAVALE</a>
     <nav>
       <a href="#jeu">Le jeu</a>
+      <a href="#camps">Les camps</a>
+      <a href="#maps">Les maps</a>
       <a href="#images">Images</a>
       <a href="#installer">Installer</a>
       <a href="#telecharger">Télécharger</a>
@@ -113,9 +144,9 @@
 </header>
 
 <div class="hero">
-  <img src="img/les-pins.jpg" alt="Une partie du Casse dans le quartier des Pins">
+  <img src="img/hero.jpg" alt="L'Unité face à la Résistance dans une rue au crépuscule">
   <div class="wrap">
-    <h1>CAVALE</h1>
+    <h1 class="logo"><img src="img/logo.png" alt="CAVALE"></h1>
     <p class="camps"><span class="u">L'Unité</span> <span class="vs">contre</span> <span class="r">la Résistance</span></p>
     <div class="cta">
       <a class="btn main" href="https://github.com/thoomaslef/cavale/raw/main/telechargement/Cavale-windows.zip">
@@ -126,6 +157,16 @@
     </div>
   </div>
 </div>
+
+<section id="camps">
+  <div class="wrap">
+    <h2>Deux camps, à armes égales</h2>
+    <div class="camps-grid">
+      <div class="camp u"><img src="img/unite.jpg" alt="Un agent de l'Unité" loading="lazy"><div><h3>L'Unité</h3><p>Armure bleu marine, insigne doré, gaz lacrymo et grenades de désencerclement. L'ordre, à tout prix.</p></div></div>
+      <div class="camp r"><img src="img/resistance.jpg" alt="Un membre de la Résistance" loading="lazy"><div><h3>La Résistance</h3><p>Crêtes, bandanas et armes taguées, fumigènes, cocktails Molotov et mortiers d'artifice. La rue leur appartient.</p></div></div>
+    </div>
+  </div>
+</section>
 
 <section id="jeu">
   <div class="wrap">
@@ -143,10 +184,28 @@
     <div class="grid" style="margin-top:18px">
       <div class="card"><h3>Parties en ligne</h3><p>Héberge une partie publique ou rejoins celle d'un inconnu, jusqu'à 10 joueurs. Des bots complètent les places libres.</p></div>
       <div class="card"><h3>Rangs</h3><p>+1 réputation par victoire, −1 par défaite ou abandon.</p>
-        <div class="ranks">
-          <b style="color:#cc8047">Bronze</b><b style="color:#c7d1e0">Argent 3</b><b style="color:#ffcc40">Or 10</b><b style="color:#73e6d9">Platine 25</b><b style="color:#8cbfff">Diamant 50</b><b style="color:#40e680">Émeraude 100</b><b style="color:#b35aff">Secrets 500</b>
+        <div class="rang-imgs">
+          <figure><img src="img/rangs/bronze.png" alt="">Bronze</figure><figure><img src="img/rangs/argent.png" alt="">Argent 3</figure><figure><img src="img/rangs/or.png" alt="">Or 10</figure><figure><img src="img/rangs/platine.png" alt="">Platine 25</figure><figure><img src="img/rangs/diamant.png" alt="">Diamant 50</figure><figure><img src="img/rangs/emeraude.png" alt="">Émeraude 100</figure><figure><img src="img/rangs/secrets.png" alt="">Secrets 500</figure>
         </div></div>
       <div class="card"><h3>Éditeur de maps</h3><p>Construis tes arènes bloc par bloc, avec maisons, décors et modèles prêts à poser. Elles s'envoient toutes seules à tes amis.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="maps" style="padding-top:0">
+  <div class="wrap">
+    <h2>Neuf maps, neuf ambiances</h2>
+    <p class="lead">Chaque map a son ciel et sa lumière. Et l'éditeur intégré permet de construire les tiennes.</p>
+    <div class="maps">
+      <figure><img src="img/maps/cratere.jpg" alt="Cratère" loading="lazy"><figcaption>Cratère <span>· 1 contre 1 · orage</span></figcaption></figure>
+      <figure><img src="img/maps/fosse.jpg" alt="Fosse" loading="lazy"><figcaption>Fosse <span>· 1 contre 1 · nuit étoilée</span></figcaption></figure>
+      <figure><img src="img/maps/passerelles.jpg" alt="Passerelles" loading="lazy"><figcaption>Passerelles <span>· 1 contre 1 · plein soleil</span></figcaption></figure>
+      <figure><img src="img/maps/piliers.jpg" alt="Piliers" loading="lazy"><figcaption>Piliers <span>· 1 contre 1 · coucher de soleil</span></figcaption></figure>
+      <figure><img src="img/maps/terrasses.jpg" alt="Terrasses" loading="lazy"><figcaption>Terrasses <span>· 1 contre 1 · matin brumeux</span></figcaption></figure>
+      <figure><img src="img/maps/carrefour.jpg" alt="Carrefour" loading="lazy"><figcaption>Carrefour <span>· 2 contre 2 · ciel couvert</span></figcaption></figure>
+      <figure><img src="img/maps/bastion.jpg" alt="Bastion" loading="lazy"><figcaption>Bastion <span>· 3 contre 3 · ciel de braise</span></figcaption></figure>
+      <figure><img src="img/maps/citadelle.jpg" alt="Citadelle" loading="lazy"><figcaption>Citadelle <span>· 5 contre 5 · nuit en ville</span></figcaption></figure>
+      <figure><img src="img/maps/lotissement.jpg" alt="Les Pins" loading="lazy"><figcaption>Les Pins <span>· 1 contre 1 et 5 contre 5 · crépuscule</span></figcaption></figure>
     </div>
   </div>
 </section>
@@ -154,12 +213,12 @@
 <section id="images" style="padding-top:0">
   <div class="wrap">
     <h2>Images</h2>
-    <p class="lead">Captures du jeu, sur quatre maps.</p>
+    <p class="lead">Captures du jeu.</p>
     <div class="shots">
-      <figure><img src="img/les-pins.jpg" alt="Le Casse aux Pins" loading="lazy"><figcaption>Le Casse · Les Pins</figcaption></figure>
-      <figure><img src="img/jardins.jpg" alt="Fumigène dans les jardins des Pins" loading="lazy"><figcaption>Le Casse · fumigène dans les jardins</figcaption></figure>
-      <figure><img src="img/cratere.jpg" alt="Règlement de comptes au Cratère, le gaz approche" loading="lazy"><figcaption>Règlement de comptes · Cratère, le gaz approche</figcaption></figure>
-      <figure><img src="img/carrefour.jpg" alt="Binômes au Carrefour" loading="lazy"><figcaption>Binômes · Carrefour</figcaption></figure>
+      <figure><img src="img/les-pins.jpg" alt="Le Casse aux Pins, fourgon de l'Unité" loading="lazy"><figcaption>Le Casse · Les Pins</figcaption></figure>
+      <figure><img src="img/citadelle.jpg" alt="Le Casse à la Citadelle, avec la mini-map" loading="lazy"><figcaption>Le Casse · Citadelle, mini-map</figcaption></figure>
+      <figure><img src="img/cratere.jpg" alt="Règlement de comptes au Cratère sous l'orage" loading="lazy"><figcaption>Règlement de comptes · Cratère</figcaption></figure>
+      <figure><img src="img/piliers.jpg" alt="Règlement de comptes aux Piliers au coucher du soleil" loading="lazy"><figcaption>Règlement de comptes · Piliers</figcaption></figure>
     </div>
   </div>
 </section>
@@ -194,7 +253,7 @@
 <footer>
   <div class="wrap">
     <span>Cavale · un jeu <a href="https://www.tommy-studio.pro">Tommy Studio</a></span>
-    <span>Personnages et décors : Quaternius (CC0) · Bâtiments : Kenney (CC0) · Armes et tenues : Meshy AI · Moteur : Godot</span>
+    <span>Personnages et décors : Quaternius (CC0) · Bâtiments : Kenney (CC0) · Armes, tenues et objets : Meshy AI · Illustrations : Higgsfield · Moteur : Godot</span>
   </div>
 </footer>
 
