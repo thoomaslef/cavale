@@ -60,6 +60,12 @@
   .btn.main { background: linear-gradient(135deg, var(--blue), #5b8cff); color: #fff; box-shadow: 0 10px 30px rgba(59,122,255,.35); }
   .btn.ghost { border: 1px solid var(--line); background: rgba(18,24,49,.7); }
   .btn svg { width: 22px; height: 22px; }
+  .bloque { max-width: 720px; margin: 26px auto 0; text-align: left; border: 1px solid var(--line); border-radius: 12px; background: rgba(18,24,49,.7); padding: 4px 20px; }
+  .bloque summary { cursor: pointer; font-weight: 700; padding: 12px 0; }
+  .bloque ol { margin: 4px 0 16px; padding-left: 22px; line-height: 1.6; }
+  .bloque code { background: rgba(255,255,255,.08); padding: 1px 6px; border-radius: 5px; overflow-wrap: anywhere; }
+  .bloque a { color: #8fb0ff; }
+  .bloque p { margin: 0 0 14px; color: var(--dim, #aab); font-size: 15px; }
   .meta { color: var(--dim); font-size: 14px; }
   h1.logo { line-height: 0; }
   h1.logo img { width: min(640px, 92vw); height: auto; filter: drop-shadow(0 10px 30px rgba(0,0,0,.55)); }
@@ -249,6 +255,17 @@
       </a>
       <a class="btn ghost" href="https://github.com/thoomaslef/cavale">Le jeu sur GitHub</a>
     </div>
+    <details class="bloque">
+      <summary>Windows bloque <code>Cavale.exe</code> (« Contrôle intelligent des applications ») ?</summary>
+      <p>Windows 11 bloque les programmes qui ne sont pas signés par un éditeur reconnu, sans bouton pour passer outre. Solution gratuite, sans rien désactiver : lancer le jeu avec le moteur Godot officiel, qui est signé.</p>
+      <ol>
+        <li>Télécharge <a href="https://github.com/thoomaslef/cavale/raw/main/telechargement/Cavale-windows-godot.zip">Cavale pour Godot</a> et dézippe-le : tu obtiens un dossier <code>Cavale</code> avec <code>Cavale.pck</code>.</li>
+        <li>Télécharge le moteur <a href="https://github.com/godotengine/godot/releases/download/4.7.1-stable/Godot_v4.7.1-stable_win64.exe.zip">Godot 4.7.1</a> (exactement cette version) et ouvre le zip.</li>
+        <li>Copie <code>Godot_v4.7.1-stable_win64.exe</code> dans le dossier <code>Cavale</code>, à côté de <code>Cavale.pck</code>.</li>
+        <li>Renomme-le en <code>Cavale.exe</code> (même nom que le <code>.pck</code>, sinon c'est l'éditeur Godot qui s'ouvre).</li>
+        <li>Double-clique sur <code>Cavale.exe</code> : le jeu se lance. Tu peux jouer en ligne avec ceux qui ont la version normale.</li>
+      </ol>
+    </details>
   </div>
 </section>
 
