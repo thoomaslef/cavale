@@ -132,6 +132,11 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: 
 }
 
 /* Langue, FAQ, configuration */
+.discord { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; text-decoration: none; color: #fff; background: #5865F2; border-radius: 8px; padding: 5px 11px; margin-left: 10px; }
+.discord:hover, .discord:focus-visible { background: #4752C4; }
+.discord-btn { color: #c9ceff; border-color: #5865F2; }
+.discord-btn svg { vertical-align: -4px; }
+@media (max-width: 720px) { .discord span { display: none; } .discord { padding: 5px 8px; } }
 .lang { font-weight: 700; font-size: 14px; text-decoration: none; color: var(--dim); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; margin-left: 10px; }
 .lang:hover { color: var(--text); border-color: #3b4a7a; }
 .faq details { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 0 20px; margin-bottom: 10px; }

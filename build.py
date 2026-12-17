@@ -12,6 +12,8 @@ TAILLE_MO = 159
 SITE = "https://cavale-nine.vercel.app"
 ZIP = "https://github.com/thoomaslef/cavale/releases/latest/download/Cavale-windows.zip"
 ZIP_GODOT = "https://github.com/thoomaslef/cavale/releases/latest/download/Cavale-windows-godot.zip"
+DISCORD = "https://discord.gg/aj9rHRDNE"
+DISCORD_ICON = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.6 19.6 0 0 0-4.9 1.5C.6 9.2-.3 13.8.1 18.3a19.8 19.8 0 0 0 6 3l1.3-2a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2a19.7 19.7 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.9ZM8.3 15.6c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm7.4 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>'
 GODOT = "https://github.com/godotengine/godot/releases/download/4.7.1-stable/Godot_v4.7.1-stable_win64.exe.zip"
 STUDIO = "https://www.tommy-studio.pro"
 
@@ -105,7 +107,8 @@ T = {
               ["Pour héberger :", "la première fois, Windows demande l'accès au réseau : coche « Réseaux privés » et « Réseaux publics ». Le jeu ouvre le port de ta box tout seul (UPnP) ; sinon, ouvre le port 24680 en UDP vers ton PC."]],
     "dl_h": "Prêt à cavaler ?",
     "dl_lead": "Gratuit, sans compte, sans publicité. Le jeu se met à jour tout seul.",
-    "dl_btn2": "Télécharger Cavale", "github": "Le jeu sur GitHub",
+    "dl_btn2": "Télécharger Cavale", "github": "Le jeu sur GitHub", "discord": "Rejoindre le Discord",
+    "discord_title": "Le Discord de Cavale : trouve des joueurs, partage tes maps et signale un bug",
     "blocked_sum": "Windows bloque <code>Cavale.exe</code> (« Contrôle intelligent des applications ») ?",
     "blocked_p": "Windows 11 bloque les programmes qui ne sont pas signés par un éditeur reconnu, sans bouton pour passer outre. Solution gratuite, sans rien désactiver : lancer le jeu avec le moteur Godot officiel, qui est signé.",
     "blocked": ["Télécharge <a href=\"{zg}\">Cavale pour Godot</a> et dézippe-le : tu obtiens un dossier <code>Cavale</code> avec <code>Cavale.pck</code>.",
@@ -216,7 +219,8 @@ T = {
               ["To host:", "the first time, Windows asks for network access: check \"Private networks\" and \"Public networks\". The game opens your router's port by itself (UPnP); otherwise, forward UDP port 24680 to your PC."]],
     "dl_h": "Ready to run?",
     "dl_lead": "Free, no account, no ads. The game updates itself.",
-    "dl_btn2": "Download Cavale", "github": "The game on GitHub",
+    "dl_btn2": "Download Cavale", "github": "The game on GitHub", "discord": "Join the Discord",
+    "discord_title": "The Cavale Discord: find players, share your maps and report bugs",
     "blocked_sum": "Windows blocks <code>Cavale.exe</code> (\"Smart App Control\")?",
     "blocked_p": "Windows 11 can block programs that aren't signed by a known publisher, with no button to bypass it. Free fix, without turning anything off: run the game with the official Godot engine, which is signed.",
     "blocked": ["Download <a href=\"{zg}\">Cavale for Godot</a> and unzip it: you get a <code>Cavale</code> folder with <code>Cavale.pck</code>.",
@@ -293,6 +297,7 @@ def page(lang):
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "availability": "https://schema.org/InStock"},
         "author": {"@type": "Organization", "name": "Tommy Studio", "url": STUDIO},
         "publisher": {"@type": "Organization", "name": "Tommy Studio", "url": STUDIO},
+        "sameAs": [DISCORD, "https://github.com/thoomaslef/cavale"],
     }
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a.replace('href="#', f'href="{url}#')}}
@@ -377,6 +382,7 @@ def page(lang):
     <nav aria-label="{e(t["nav_label"])}">
       {nav}
     </nav>
+    <a class="discord" href="{DISCORD}" rel="noopener" aria-label="Discord" title="{e(t["discord_title"])}">{DISCORD_ICON}<span>Discord</span></a>
     <a class="lang" href="{o["path"]}" hreflang="{t["other"]}" lang="{t["other"]}" title="{e(t["other_label"])}">{t["other_short"]}</a>
   </div>
 </header>
@@ -469,6 +475,7 @@ def page(lang):
         {DL_ICON}
         {e(t["dl_btn2"])} <span class="ver">{VERSION}</span>
       </a>
+      <a class="btn ghost discord-btn" href="{DISCORD}" rel="noopener">{DISCORD_ICON} {e(t["discord"])}</a>
       <a class="btn ghost" href="https://github.com/thoomaslef/cavale">{e(t["github"])}</a>
     </div>
     <details class="bloque">
@@ -513,7 +520,7 @@ def page(lang):
 
 <footer>
   <div class="wrap">
-    <span>{fmt(t["foot"])} · <a href="{o["path"]}" hreflang="{t["other"]}" lang="{t["other"]}">{e(t["other_label"])}</a></span>
+    <span>{fmt(t["foot"])} · <a href="{DISCORD}" rel="noopener">Discord</a> · <a href="{o["path"]}" hreflang="{t["other"]}" lang="{t["other"]}">{e(t["other_label"])}</a></span>
     <span>{e(t["credits"])}</span>
   </div>
 </footer>
