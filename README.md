@@ -11,6 +11,8 @@
   &nbsp;·&nbsp;
   <a href="https://discord.gg/aj9rHRDNE">💬 Discord</a>
   &nbsp;·&nbsp;
+  <a href="https://thoomaslef.itch.io/cavale">🎮 itch.io</a>
+  &nbsp;·&nbsp;
   <a href="#english">🇬🇧 English</a>
 </p>
 
@@ -77,6 +79,7 @@ Le jeu **se met à jour tout seul** au lancement. Toutes les versions et leurs n
 ## 💬 Communauté
 
 Rejoins le **[Discord de Cavale](https://discord.gg/aj9rHRDNE)** pour trouver des joueurs, partager tes maps et tes clips, ou signaler un bug.
+Le jeu est aussi sur **[itch.io](https://thoomaslef.itch.io/cavale)** : un commentaire ou une note là-bas aide beaucoup à le faire connaître.
 Dans le jeu, le bouton **« Signaler un bug »** en bas de l'écran d'accueil envoie ton message directement.
 
 ## 📁 À propos de ce dépôt
@@ -101,6 +104,6 @@ It also has a server-run ranking (Bronze to Emerald), a shop with outfits and we
 
 **[⬇️ Download for Windows](https://github.com/thoomaslef/cavale/releases/latest/download/Cavale-windows.zip)**: extract the zip and run `Cavale.exe`. If Windows SmartScreen appears, click **More info → Run anyway**.
 
-🌐 [Website](https://cavale-nine.vercel.app/en/) · 💬 [Discord](https://discord.gg/aj9rHRDNE)
+🌐 [Website](https://cavale-nine.vercel.app/en/) · 💬 [Discord](https://discord.gg/aj9rHRDNE) · 🎮 [itch.io](https://thoomaslef.itch.io/cavale)
 
 <p align="center"><sub>Un jeu Tommy Studio</sub></p>
