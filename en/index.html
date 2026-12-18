@@ -33,7 +33,7 @@
 <link rel="preload" href="/img/hero.webp" as="image" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="/style.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "VideoGame", "name": "Cavale", "url": "https://cavale-nine.vercel.app/en/", "image": "https://cavale-nine.vercel.app/img/partage.jpg", "inLanguage": ["fr", "en"], "description": "Cavale is a fast, free arena FPS for Windows: the Unit against the Resistance, from 1v1 to 5v5, online games with up to 10 players, ranks, tournaments and a map editor. No pay-to-win.", "genre": ["FPS", "Arena shooter"], "gamePlatform": "PC", "operatingSystem": "Windows 10, Windows 11", "applicationCategory": "Game", "playMode": ["SinglePlayer", "MultiPlayer"], "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 10}, "softwareVersion": "0.9.12", "downloadUrl": "https://github.com/thoomaslef/cavale/releases/latest/download/Cavale-windows.zip", "fileSize": "159 MB", "screenshot": ["https://cavale-nine.vercel.app/img/convoi.jpg", "https://cavale-nine.vercel.app/img/cratere.jpg", "https://cavale-nine.vercel.app/img/piliers.jpg"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "availability": "https://schema.org/InStock"}, "author": {"@type": "Organization", "name": "Tommy Studio", "url": "https://www.tommy-studio.pro"}, "publisher": {"@type": "Organization", "name": "Tommy Studio", "url": "https://www.tommy-studio.pro"}, "sameAs": ["https://discord.gg/aj9rHRDNE", "https://thoomaslef.itch.io/cavale", "https://github.com/thoomaslef/cavale"]}
+{"@context": "https://schema.org", "@type": "VideoGame", "name": "Cavale", "url": "https://cavale-nine.vercel.app/en/", "image": "https://cavale-nine.vercel.app/img/partage.jpg", "inLanguage": ["fr", "en"], "description": "Cavale is a fast, free arena FPS for Windows: the Unit against the Resistance, from 1v1 to 5v5, online games with up to 10 players, ranks, tournaments and a map editor. No pay-to-win.", "genre": ["FPS", "Arena shooter"], "gamePlatform": "PC", "operatingSystem": "Windows 10, Windows 11", "applicationCategory": "Game", "playMode": ["SinglePlayer", "MultiPlayer"], "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 10}, "softwareVersion": "0.9.12", "downloadUrl": "https://github.com/thoomaslef/cavale/releases/latest/download/Cavale-windows.zip", "fileSize": "159 MB", "screenshot": ["https://cavale-nine.vercel.app/img/convoi.jpg", "https://cavale-nine.vercel.app/img/legendaire.jpg", "https://cavale-nine.vercel.app/img/cratere.jpg", "https://cavale-nine.vercel.app/img/go.jpg", "https://cavale-nine.vercel.app/img/piliers.jpg", "https://cavale-nine.vercel.app/img/accueil.jpg"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "availability": "https://schema.org/InStock"}, "author": {"@type": "Organization", "name": "Tommy Studio", "url": "https://www.tommy-studio.pro"}, "publisher": {"@type": "Organization", "name": "Tommy Studio", "url": "https://www.tommy-studio.pro"}, "sameAs": ["https://discord.gg/aj9rHRDNE", "https://thoomaslef.itch.io/cavale", "https://github.com/thoomaslef/cavale"]}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Cavale really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes: free, no account and no ads. The shop only sells looks (outfits, weapon skins) for tickets earned by playing; you can also buy tickets, but they give no in-game advantage."}}, {"@type": "Question", "name": "What systems does Cavale run on?", "acceptedAnswer": {"@type": "Answer", "text": "Windows 10 and 11 (64-bit). There's no Mac or Linux version yet."}}, {"@type": "Question", "name": "Can I play with friends?", "acceptedAnswer": {"@type": "Answer", "text": "Yes: online with up to 10 players (and 8 spectators) in public or private games, on the same wifi, or alone against bots. 1v1 tournaments can be created right in the game."}}, {"@type": "Question", "name": "Windows says the publisher is unknown, is that normal?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, that's the case for many small unsigned indie games. Click \"More info\" then \"Run anyway\". If Windows 11 doesn't show that button, follow the fix in the <a href=\"https://cavale-nine.vercel.app/en/#download\">Download</a> section."}}, {"@type": "Question", "name": "Does the game support controllers?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, every action can be played with a controller, and every key can be rebound in the options."}}, {"@type": "Question", "name": "Is the game in English?", "acceptedAnswer": {"@type": "Answer", "text": "Yes: Cavale is in English and French. It picks your computer's language; you can change it in Options → Interface."}}, {"@type": "Question", "name": "How do I report a bug?", "acceptedAnswer": {"@type": "Answer", "text": "With the \"Report a bug\" button at the bottom of the home screen: your message is sent directly, with the useful technical details."}}]}
@@ -50,9 +50,9 @@
     <nav aria-label="Page sections">
       <a href="#game">The game</a>
       <a href="#factions">Factions</a>
+      <a href="#shop">Shop</a>
       <a href="#maps">Maps</a>
       <a href="#screenshots">Screenshots</a>
-      <a href="#install">Install</a>
       <a href="#faq">FAQ</a>
       <a href="#download">Download</a>
     </nav>
@@ -91,27 +91,42 @@
   <div class="wrap">
     <h2>A fast arena FPS, no pay-to-win</h2>
     <p class="lead">Jump, glide, sprint, bounce off walls: it&#x27;s all about skill. Your weapon depends on the ground under your feet, and the shop only sells looks. Both factions are perfectly balanced.</p>
-    <div class="grid">
-      <div class="card"><span class="tag">1v1</span><h3>Showdown</h3><p>A duel with 3 lives and 4 rockets, while tear gas closes in on the arena. First to 13 rounds.</p></div>
-      <div class="card"><span class="tag">2v2</span><h3>Duos</h3><p>Map control: Donuts, bulletproof vests, Railgun, Katana and Arc cannon to pick up.</p></div>
-      <div class="card"><span class="tag">3v3</span><h3>Escape</h3><p>One heavily armed attacker against three guards: they must reach the post before time runs out.</p></div>
-      <div class="card"><span class="tag o">5v5</span><h3>The Convoy</h3><p>Push the locomotive along the rails to the finish, or stop the other team from getting there. Railgun on attack, rocket launcher on defense, 1 HP for everyone. Then swap roles: beat the clock.</p></div>
-      <div class="card"><span class="tag">Free play</span><h3>Academy</h3><p>Free-for-all against bots, to practice jumping and aiming.</p></div>
+    <h3 class="sub">Four modes, from duels to 5v5</h3>
+    <div class="modes">
+      <div class="mode"><picture><source srcset="/img/maps/cratere.webp" type="image/webp"><img src="/img/maps/cratere.jpg" alt="Showdown" width="1280" height="720" loading="lazy" decoding="async"></picture><div><span class="tag">1v1</span><h3>Showdown</h3><p>A 3-life duel while tear gas closes in on the arena.</p></div></div>
+      <div class="mode"><picture><source srcset="/img/maps/medina.webp" type="image/webp"><img src="/img/maps/medina.jpg" alt="Duos" width="1280" height="720" loading="lazy" decoding="async"></picture><div><span class="tag">2v2</span><h3>Duos</h3><p>Map control: weapons and items to pick up.</p></div></div>
+      <div class="mode"><picture><source srcset="/img/maps/bastion.webp" type="image/webp"><img src="/img/maps/bastion.jpg" alt="Escape" width="1280" height="720" loading="lazy" decoding="async"></picture><div><span class="tag">3v3</span><h3>Escape</h3><p>One heavily armed escapee against three guards: reach the post or fall.</p></div></div>
+      <div class="mode"><picture><source srcset="/img/maps/triage.webp" type="image/webp"><img src="/img/maps/triage.jpg" alt="The Convoy" width="1280" height="720" loading="lazy" decoding="async"></picture><div><span class="tag">5v5</span><h3>The Convoy</h3><p>Escort the gold train to the finish… or stop it.</p></div></div>
     </div>
-    <div class="grid" style="margin-top:18px">
-      <div class="card"><h3>Online games</h3><p>Join a public game from the list, even one already in progress: you take a bot&#x27;s place. Or host your own, up to 10 players and 8 spectators, with text and voice chat. The host can pause and change the map.</p></div>
-      <div class="card"><h3>Tournaments <span class="nouveau">New</span></h3><p>Create your own 1v1 tournament (4, 8 or 16 players) with tickets to win, or sign up for other players&#x27; tournaments. Random bracket, one-click matches, results confirmed by both players.</p></div>
-      <div class="card"><h3>Studio <span class="nouveau">New</span></h3><p>Your last 10 games are recorded: rewatch them from every angle (player view, chase cam, free camera), in slow motion or fast forward, keep the best ones and send them to friends.</p></div>
-      <div class="card"><h3>Ranks and leaderboard</h3><p>One rank per format (1v1, 2v2, 3v3, 5v5): +1 reputation per win, −1 per loss or quit. Online leaderboard, with your position and flag shown next to your nickname.</p>
-        <div class="rang-imgs"><figure><img width="52" height="52" src="/img/rangs/bronze.png" alt="" loading="lazy">Bronze</figure><figure><img width="52" height="52" src="/img/rangs/argent.png" alt="" loading="lazy">Silver 3</figure><figure><img width="52" height="52" src="/img/rangs/or.png" alt="" loading="lazy">Gold 10</figure><figure><img width="52" height="52" src="/img/rangs/platine.png" alt="" loading="lazy">Platinum 25</figure><figure><img width="52" height="52" src="/img/rangs/diamant.png" alt="" loading="lazy">Diamond 50</figure><figure><img width="52" height="52" src="/img/rangs/emeraude.png" alt="" loading="lazy">Emerald 100</figure><figure><img width="52" height="52" src="/img/rangs/secrets.png" alt="" loading="lazy">Secrets 500</figure></div></div>
-      <div class="card"><h3>Map editor</h3><p>Build your arenas block by block, sculpt hills with a brush and paint them (grass, rock, snow, mud…), with hundreds of props, doors, elevators, water and teleporters, and adjustable lighting. Publish your maps to &quot;Community maps&quot;, where everyone can play and rate them.</p></div>
-      <div class="card"><h3>Grappling hook, jetpack and portals</h3><p>Swing on the grappling hook, grind on rails, go through portals, grab a jetpack or spring sneakers: every map has its shortcuts. Keyboard and mouse or controller.</p></div>
-      <div class="card"><h3>Shop and challenges</h3><p>Daily and weekly challenges, login streaks, achievements and safes to blow up: the tickets you earn buy outfits and weapon skins (including the color of your shots). Cosmetic only.</p></div>
+    <p class="aside">And the <strong>Academy</strong>: free-for-all against bots, to practice jumping and aiming.</p>
+    <div class="feats">
+      <div class="feat"><span class="ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><h3>Online games</h3><p>Join a game in progress or host your own: up to 10 players and 8 spectators, text and voice chat.</p></div>
+      <div class="feat"><span class="ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 6h3v2a3 3 0 0 1-3 3M7 6H4v2a3 3 0 0 0 3 3"/></svg></span><h3>Tournaments</h3><p>Create your own 1v1 tournament, 4 to 16 players, with tickets to win.</p></div>
+      <div class="feat"><span class="ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3V9Z"/></svg></span><h3>Studio</h3><p>Your last 10 games recorded, to rewatch from every angle and share.</p></div>
+      <div class="feat"><span class="ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><h3>Map editor</h3><p>Build, sculpt and light your arenas, then publish them for the whole community.</p></div>
+      <div class="feat"><span class="ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8Z"/></svg></span><h3>Grappling hook, rails and portals</h3><p>Jetpack, spring sneakers, flips off launch pads: every map has its shortcuts.</p></div>
+      <div class="feat"><span class="ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><h3>Challenges and achievements</h3><p>Daily and weekly challenges, login streaks, safes to blow up.</p></div>
+    </div>
+    <div class="rangs-band">
+      <div><h3>Climb from Bronze to Emerald</h3><p>One rank per format (1v1, 2v2, 3v3, 5v5), run by the server: +1 per win, −1 per loss or quit. Your position shows next to your nickname.</p></div>
+      <div class="rangs"><figure><img width="64" height="64" src="/img/rangs/bronze.png" alt="" loading="lazy"><figcaption>Bronze</figcaption></figure><figure><img width="64" height="64" src="/img/rangs/argent.png" alt="" loading="lazy"><figcaption>Silver</figcaption></figure><figure><img width="64" height="64" src="/img/rangs/or.png" alt="" loading="lazy"><figcaption>Gold</figcaption></figure><figure><img width="64" height="64" src="/img/rangs/platine.png" alt="" loading="lazy"><figcaption>Platinum</figcaption></figure><figure><img width="64" height="64" src="/img/rangs/diamant.png" alt="" loading="lazy"><figcaption>Diamond</figcaption></figure><figure><img width="64" height="64" src="/img/rangs/emeraude.png" alt="" loading="lazy"><figcaption>Emerald</figcaption></figure><figure><img width="64" height="64" src="/img/rangs/secrets.png" alt="" loading="lazy"><figcaption>Secrets</figcaption></figure></div>
     </div>
   </div>
 </section>
 
-<section id="maps" style="padding-top:0">
+<section id="shop" class="shop">
+  <div class="wrap">
+    <h2>A 100% cosmetic shop</h2>
+    <p class="lead">Outfits and weapon skins, from Common to Legendary, bought with tickets earned by playing. No in-game advantage.</p>
+    <div class="shop-grid">
+      <figure class="legend"><picture><source srcset="/img/boutique/sentinelle.webp" type="image/webp"><img src="/img/boutique/sentinelle.jpg" alt="Sentinel · Legendary Unit outfit" width="600" height="800" loading="lazy" decoding="async"></picture><figcaption><span>Legendary Unit outfit</span><strong>Sentinel</strong></figcaption></figure>
+      <figure class="legend"><picture><source srcset="/img/boutique/etincelle.webp" type="image/webp"><img src="/img/boutique/etincelle.jpg" alt="Spark · Legendary Resistance outfit" width="600" height="800" loading="lazy" decoding="async"></picture><figcaption><span>Legendary Resistance outfit</span><strong>Spark</strong></figcaption></figure>
+      <figure class="skins"><picture><source srcset="/img/boutique/skins.webp" type="image/webp"><img src="/img/boutique/skins.jpg" alt="The in-game shop, Railgun tab, with the Emerald, Ocean and Northern Lights skins" width="1280" height="627" loading="lazy" decoding="async"></picture><figcaption>Animated weapon skins: Galaxy, Northern Lights, Ember, Ocean…</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="maps">
   <div class="wrap">
     <h2>Eleven maps, eleven moods</h2>
     <p class="lead">Every map has its own sky and light. And the built-in editor lets you build your own.</p>
@@ -127,6 +142,7 @@
       <figure><picture><source srcset="/img/maps/samtenkul.webp" type="image/webp"><img src="/img/maps/samtenkul.jpg" alt="Castel" width="768" height="432" loading="lazy" decoding="async"></picture><figcaption>Castel <span>· 3v3 · night, lit by braziers</span></figcaption></figure>
       <figure><picture><source srcset="/img/maps/vieux_port.webp" type="image/webp"><img src="/img/maps/vieux_port.jpg" alt="The Old Port" width="768" height="432" loading="lazy" decoding="async"></picture><figcaption>The Old Port <span>· 5v5 · sunset</span></figcaption></figure>
       <figure><picture><source srcset="/img/maps/triage.webp" type="image/webp"><img src="/img/maps/triage.jpg" alt="The Rail Yard" width="768" height="432" loading="lazy" decoding="async"></picture><figcaption>The Rail Yard <span>· 5v5 · sunset</span></figcaption></figure>
+      <div class="map-more"><strong>+ community maps</strong><span>Built with the editor and shared online.</span></div>
     </div>
   </div>
 </section>
@@ -137,38 +153,40 @@
     <p class="lead">In-game captures.</p>
     <div class="shots">
       <figure><picture><source srcset="/img/convoi.webp" type="image/webp"><img src="/img/convoi.jpg" alt="The Convoy at the Rail Yard: the locomotive and its wagon of gold bars" width="1280" height="720" loading="lazy" decoding="async"></picture><figcaption>The Convoy · Rail Yard</figcaption></figure>
+      <figure><picture><source srcset="/img/legendaire.webp" type="image/webp"><img src="/img/legendaire.jpg" alt="A player in the legendary Spark outfit, Railgun in hand" width="1280" height="720" loading="lazy" decoding="async"></picture><figcaption>Legendary Spark outfit</figcaption></figure>
       <figure><picture><source srcset="/img/cratere.webp" type="image/webp"><img src="/img/cratere.jpg" alt="Showdown at Crater during a storm" width="1280" height="720" loading="lazy" decoding="async"></picture><figcaption>Showdown · Crater</figcaption></figure>
+      <figure><picture><source srcset="/img/go.webp" type="image/webp"><img src="/img/go.jpg" alt="The &quot;GO!&quot; at the start of a round, in Duos" width="1280" height="720" loading="lazy" decoding="async"></picture><figcaption>Round start · Duos</figcaption></figure>
       <figure><picture><source srcset="/img/piliers.webp" type="image/webp"><img src="/img/piliers.jpg" alt="Showdown at Pillar at sunset" width="1280" height="720" loading="lazy" decoding="async"></picture><figcaption>Showdown · Pillar</figcaption></figure>
+      <figure><picture><source srcset="/img/accueil.webp" type="image/webp"><img src="/img/accueil.jpg" alt="The game&#x27;s home screen" width="1280" height="720" loading="lazy" decoding="async"></picture><figcaption>The home screen</figcaption></figure>
     </div>
   </div>
 </section>
 
-<section id="requirements" style="padding-top:0">
-  <div class="wrap">
-    <h2>System requirements</h2>
-    <p class="lead">Cavale runs on most PCs, including laptops without a dedicated graphics card (on low quality, picked automatically).</p>
-    <table class="req">
-      <tr><th scope="row">OS</th><td>Windows 10 or 11, 64-bit</td></tr>
+<section class="setup" style="padding-top:0">
+  <div class="wrap two-col">
+    <div id="install">
+      <h2>Install and play</h2>
+      <p class="lead">No installer: unzip and play.</p>
+      <ol class="steps">
+        <li><strong>Download the zip and unzip it</strong> <span>(right click → Extract All).</span></li>
+      <li><strong>Run Cavale.exe.</strong> <span>If Windows shows &quot;Windows protected your PC&quot;, click &quot;More info&quot; then &quot;Run anyway&quot;: that&#x27;s normal for a small unsigned indie game.</span></li>
+      <li><strong>Choose your nickname</strong> <span>and start a game against bots, or join an online game from &quot;Play&quot;.</span></li>
+      <li><strong>To host:</strong> <span>the first time, Windows asks for network access: check &quot;Private networks&quot; and &quot;Public networks&quot;. The game opens your router&#x27;s port by itself (UPnP); otherwise, forward UDP port 24680 to your PC.</span></li>
+      </ol>
+    </div>
+    <div id="requirements">
+      <h2>System requirements</h2>
+      <p class="lead">Cavale runs on most PCs, including laptops without a dedicated graphics card (on low quality, picked automatically).</p>
+      <table class="req">
+        <tr><th scope="row">OS</th><td>Windows 10 or 11, 64-bit</td></tr>
       <tr><th scope="row">Processor</th><td>Dual core 2 GHz (quad core recommended)</td></tr>
       <tr><th scope="row">Memory</th><td>4 GB (8 GB recommended)</td></tr>
       <tr><th scope="row">Graphics</th><td>OpenGL 3.3 compatible: recent Intel or AMD integrated graphics on low quality; GTX 1050 / RX 560 or better on high quality</td></tr>
       <tr><th scope="row">Storage</th><td>159 MB</td></tr>
       <tr><th scope="row">Network</th><td>Internet to play online (the game also works offline against bots)</td></tr>
       <tr><th scope="row">Languages</th><td>English, French</td></tr>
-    </table>
-  </div>
-</section>
-
-<section id="install" style="padding-top:0">
-  <div class="wrap">
-    <h2>Install and play</h2>
-    <p class="lead">No installer: unzip and play.</p>
-    <ol class="steps">
-      <li><strong>Download the zip and unzip it</strong> <span>(right click → Extract All).</span></li>
-      <li><strong>Run Cavale.exe.</strong> <span>If Windows shows &quot;Windows protected your PC&quot;, click &quot;More info&quot; then &quot;Run anyway&quot;: that&#x27;s normal for a small unsigned indie game.</span></li>
-      <li><strong>Choose your nickname</strong> <span>and start a game against bots, or join an online game from &quot;Play&quot;.</span></li>
-      <li><strong>To host:</strong> <span>the first time, Windows asks for network access: check &quot;Private networks&quot; and &quot;Public networks&quot;. The game opens your router&#x27;s port by itself (UPnP); otherwise, forward UDP port 24680 to your PC.</span></li>
-    </ol>
+      </table>
+    </div>
   </div>
 </section>
 
@@ -212,41 +230,11 @@
   </div>
 </section>
 
-<section id="privacy" class="legal" style="padding-top:24px">
-  <div class="wrap">
-    <h2>Privacy</h2>
-    <p class="lead">No account, no email, no ads. Here is everything that leaves your PC, and why.</p>
-    <div class="grid">
-      <div class="card"><h3>On your PC</h3><p>Settings, nickname, stats, challenges, replays and custom maps stay saved on your computer.</p></div>
-      <div class="card"><h3>Online games</h3><p>A public game shows up in the game list (Supabase database, servers in Paris) with its name, mode, map, player count and the host&#x27;s IP address, so others can join. It leaves the list 2 minutes after it ends. Players connect to the host, who therefore sees their IP address. To get through routers without opening a port, the game asks a public server (STUN, from Google or Cloudflare) for your Internet-facing address, and when you join a game from the list, your public IP address and port are stored for at most one minute so the host can open their router to you. Text and voice chat go through the host: nothing is recorded.</p></div>
-      <div class="card"><h3>Tickets, leaderboard, tournaments and maps</h3><p>An identifier randomly generated by your PC (no account) is used to keep your ticket balance and its history online, along with your nickname, country, reputation in each format (calculated by the server from your ranked games: format, start, end and result), number of wins, your tournaments and the maps you publish (with their ratings and reports). You can remove your maps yourself in the game.</p></div>
-      <div class="card"><h3>Ticket purchases</h3><p>Payment happens on a secure Stripe page: Cavale never sees your card. We only keep the payment reference and the number of tickets credited, to avoid double credits.</p></div>
-      <div class="card"><h3>Crash reports</h3><p>If the game crashes, a report goes to Sentry (servers in Europe): version, mode and map, system, graphics card and the end of the game log, without your Windows user name. No nickname, no email; the IP address isn&#x27;t kept (at most the country and city derived from it). Can be turned off: Options → Interface → &quot;Send crash reports&quot;.</p></div>
-    </div>
-    <h3>Anti-abuse</h3>
-    <ul>
-      <li>To block spam in the game list, maps and leaderboard, the IP address is used as an anonymized fingerprint (with a secret key), deleted after 2 days.</li>
-      <li>The automatic update reads the latest version number from this website and downloads the files from GitHub.</li>
-      <li>&quot;Report a bug&quot; sends your message, the contact you choose to add (optional), your nickname, the game version and the end of the game log, to fix the problem.</li>
-    </ul>
-    <h3>This website</h3>
-    <ul>
-      <li>No cookies, no analytics, no ads. Everything, fonts included, comes from this server.</li>
-      <li>To have your nickname removed from the leaderboard or a map taken down, or for any question about your data: contact <a href="https://www.tommy-studio.pro">Tommy Studio</a>.</li>
-    </ul>
-    <h3>Legal notice</h3>
-    <ul>
-      <li>Publisher: <a href="https://www.tommy-studio.pro">Tommy Studio</a>.</li>
-      <li>Website hosting: Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA.</li>
-      <li>Downloads: GitHub. Game services: Supabase (database, Paris), Sentry (crash reports, European Union), Stripe (payments).</li>
-    </ul>
-  </div>
-</section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>Cavale · a <a href="https://www.tommy-studio.pro">Tommy Studio</a> game · <a href="#privacy">Privacy and legal notice</a> · <a href="https://discord.gg/aj9rHRDNE" rel="noopener">Discord</a> · <a href="https://thoomaslef.itch.io/cavale" rel="noopener">itch.io</a> · <a href="/" hreflang="fr" lang="fr">Français</a></span>
+    <span>Cavale · a <a href="https://www.tommy-studio.pro">Tommy Studio</a> game · <a href="/en/privacy/">Privacy and legal notice</a> · <a href="https://discord.gg/aj9rHRDNE" rel="noopener">Discord</a> · <a href="https://thoomaslef.itch.io/cavale" rel="noopener">itch.io</a> · <a href="/" hreflang="fr" lang="fr">Français</a></span>
     <span>Characters and props: Quaternius (CC0) · Buildings and props: Kenney and KayKit (CC0) · Weapons, outfits and objects: Meshy AI · Illustrations: Higgsfield · Flags: flag-icons (MIT) · Fonts: Inter and Archivo Black (OFL) · Engine: Godot</span>
   </div>
 </footer>

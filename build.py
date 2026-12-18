@@ -21,6 +21,22 @@ STUDIO = "https://www.tommy-studio.pro"
 DL_ICON = ('<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" '
            'stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>')
 
+# Icônes des atouts (traits, 24 × 24)
+ICONS = {
+    "online": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+    "trophy": '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 6h3v2a3 3 0 0 1-3 3M7 6H4v2a3 3 0 0 0 3 3"/>',
+    "film": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3V9Z"/>',
+    "editor": '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>',
+    "move": '<path d="M13 2L4 14h7l-1 8 9-12h-7l1-8Z"/>',
+    "target": '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+}
+
+
+def icon(name):
+    return (f'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+            f'stroke-linecap="round" stroke-linejoin="round">{ICONS[name]}</svg>')
+
+
 # Maps : [fichier, nom FR, nom EN, format, ambiance FR, ambiance EN]
 MAPS = [
     ["cratere", "Cratère", "Crater", "1v1", "orage", "storm"],
@@ -49,8 +65,8 @@ T = {
     "og_alt": "Cavale : un rebelle au lance-roquettes face à un agent de l'Unité au Railgun",
     "genre": "Jeu de tir d'arène",
     "skip": "Aller au téléchargement",
-    "nav": [["#jeu", "Le jeu"], ["#camps", "Les camps"], ["#maps", "Les maps"], ["#images", "Images"],
-            ["#installer", "Installer"], ["#faq", "FAQ"], ["#telecharger", "Télécharger"]],
+    "nav": [["#jeu", "Le jeu"], ["#camps", "Les camps"], ["#boutique", "Boutique"], ["#maps", "Les maps"], ["#images", "Images"],
+            ["#faq", "FAQ"], ["#telecharger", "Télécharger"]],
     "nav_label": "Sections de la page", "dl_short": "Télécharger",
     "hero_alt": "Un rebelle au lance-roquettes face à un agent de l'Unité armé d'un Railgun, dans une rue de banlieue la nuit",
     "unit": "L'Unité", "vs": "contre", "res": "la Résistance",
@@ -63,38 +79,42 @@ T = {
     "jeu_h": "Un FPS d'arène nerveux, sans pay-to-win",
     "jeu_lead": "Sauter, planer, sprinter, rebondir sur les murs : tout se joue à l'adresse. Chaque arme dépend du sol sous tes pieds, "
                 "et la boutique ne vend que de l'apparence. Les deux camps sont strictement à égalité.",
+    "modes_h": "Quatre modes, du duel au 5 contre 5",
     "modes": [
-        ["1 contre 1", "", "Règlement de comptes", "Duel à 3 vies et 4 roquettes, pendant que le gaz lacrymo referme l'arène. Premier à 13 rounds."],
-        ["2 contre 2", "", "Binômes", "Contrôle de la map : Donuts, gilets pare-balles, Railgun, Katana, canon Arc à ramasser."],
-        ["3 contre 3", "", "Évasion", "Un attaquant surarmé contre trois gardiens : il doit atteindre le poteau avant la fin."],
-        ["5 contre 5", "o", "Le Convoi", "Pousse la locomotive le long des rails jusqu'à l'arrivée, ou empêche l'autre équipe d'y arriver. "
-         "Railgun en attaque, lance-roquettes en défense, 1 PV pour tous. Puis on échange les rôles : il faut battre le chrono."],
-        ["Libre", "", "Académie", "Chacun pour soi contre des bots, pour s'entraîner aux sauts et à la visée."],
+        ["1 contre 1", "maps/cratere", "Règlement de comptes", "Duel à 3 vies pendant que le gaz lacrymo referme l'arène."],
+        ["2 contre 2", "maps/medina", "Binômes", "Contrôle de la map : armes et objets à ramasser."],
+        ["3 contre 3", "maps/bastion", "Évasion", "Un évadé surarmé contre trois gardiens : atteindre le poteau ou tomber."],
+        ["5 contre 5", "maps/triage", "Le Convoi", "Escorte le train de lingots jusqu'à l'arrivée… ou arrête-le."],
     ],
-    "features": [
-        ["Parties en ligne", "", "Rejoins une partie publique depuis la liste, même déjà commencée : tu prends la place d'un bot. "
-         "Ou héberge la tienne, jusqu'à 10 joueurs et 8 spectateurs, avec tchat écrit et vocal. L'hôte peut mettre en pause et changer de map."],
-        ["Tournois", "nouveau", "Crée ton tournoi en 1 contre 1 (4, 8 ou 16 joueurs) avec des billets à gagner, ou inscris-toi à ceux des autres. "
-         "Arbre tiré au hasard, matchs en un clic, résultat validé par les deux joueurs."],
-        ["Studio", "nouveau", "Tes 10 dernières parties sont enregistrées : revois-les sous tous les angles (vue joueur, poursuite, caméra libre), "
-         "au ralenti ou en accéléré, garde les meilleures et envoie-les à tes amis."],
-        ["Rangs et classement", "", "Un rang par format (1v1, 2v2, 3v3, 5v5) : +1 réputation par victoire, −1 par défaite ou abandon. "
-         "Classement en ligne, et ta place s'affiche à côté de ton pseudo, avec ton drapeau."],
-        ["Éditeur de maps", "", "Construis tes arènes bloc par bloc, sculpte des collines au pinceau et peins-les (herbe, roche, neige, boue…), "
-         "avec des centaines de décors, portes, ascenseurs, eau et téléporteurs, et un éclairage réglable. "
-         "Publie tes maps dans les « Maps de la communauté », où tout le monde peut les jouer et les noter."],
-        ["Grappin, jetpack et portails", "", "Balance-toi au grappin, glisse sur les rails, traverse les portails, ramasse un jetpack ou des baskets à ressorts : "
-         "chaque map a ses raccourcis. Au clavier-souris ou à la manette."],
-        ["Boutique et défis", "", "Défis du jour et de la semaine, série de connexion, succès et coffres-forts à faire sauter : "
-         "les billets gagnés s'échangent contre des tenues et des skins d'armes (dont la couleur des tirs). Purement cosmétique."],
+    "academie": "Et l'<strong>Académie</strong> : chacun pour soi contre des bots, pour s'entraîner aux sauts et à la visée.",
+    "feats": [
+        ["online", "Parties en ligne", "", "Rejoins une partie en cours ou héberge la tienne : jusqu'à 10 joueurs et 8 spectateurs, tchat écrit et vocal."],
+        ["trophy", "Tournois", "", "Crée ton tournoi en 1 contre 1, de 4 à 16 joueurs, avec des billets à gagner."],
+        ["film", "Studio", "", "Tes 10 dernières parties enregistrées, à revoir sous tous les angles et à partager."],
+        ["editor", "Éditeur de maps", "", "Construis, sculpte et éclaire tes arènes, puis publie-les pour toute la communauté."],
+        ["move", "Grappin, rails et portails", "", "Jetpack, baskets à ressorts, saltos sur les tremplins : chaque map a ses raccourcis."],
+        ["target", "Défis et succès", "", "Défis du jour et de la semaine, série de connexion, coffres-forts à faire sauter."],
     ],
+    "rangs_h": "Grimpe de Bronze à Émeraude",
+    "rangs_p": "Un rang par format (1v1, 2v2, 3v3, 5v5), tenu par le serveur : +1 par victoire, −1 par défaite ou abandon. Ta place s'affiche à côté de ton pseudo.",
+    "shop_h": "Une boutique 100 % cosmétique",
+    "shop_lead": "Tenues et skins d'armes, de Commun à Légendaire, achetés avec les billets gagnés en jouant. Aucun avantage en partie.",
+    "shop": [["boutique/sentinelle", "Sentinelle", "Tenue légendaire de l'Unité"],
+             ["boutique/etincelle", "Étincelle", "Tenue légendaire de la Résistance"]],
+    "shop_skins": "Skins d'armes animés : Galaxie, Aurore boréale, Braise, Océan…",
+    "shop_skins_alt": "La boutique du jeu, onglet Railgun, avec les skins Émeraude, Océan et Aurore boréale",
+    "maps_more_h": "+ les maps de la communauté",
+    "maps_more_p": "Créées avec l'éditeur et partagées en ligne.",
     "rangs_alt": "Badges des rangs",
     "maps_h": "Onze maps, onze ambiances",
     "maps_lead": "Chaque map a son ciel et sa lumière. Et l'éditeur intégré permet de construire les tiennes.",
     "images_h": "Images", "images_lead": "Captures du jeu.",
     "shots": [["convoi", "Le Convoi à la Gare de Triage : la locomotive et son wagon de lingots", "Le Convoi · Gare de Triage"],
+              ["legendaire", "Un joueur en tenue légendaire Étincelle, Railgun en main", "Tenue légendaire Étincelle"],
               ["cratere", "Règlement de comptes au Cratère sous l'orage", "Règlement de comptes · Cratère"],
-              ["piliers", "Règlement de comptes à Pillar au coucher du soleil", "Règlement de comptes · Pillar"]],
+              ["go", "Le « GO ! » du début de manche, en Binômes", "Début de manche · Binômes"],
+              ["piliers", "Règlement de comptes à Pillar au coucher du soleil", "Règlement de comptes · Pillar"],
+              ["accueil", "L'écran d'accueil du jeu", "L'accueil du jeu"]],
     "req_h": "Configuration requise",
     "req_lead": "Cavale tourne sur la plupart des PC, y compris les portables sans carte graphique dédiée (en qualité basse, choisie automatiquement).",
     "req": [["Système", "Windows 10 ou 11, 64 bits"], ["Processeur", "Double cœur 2 GHz (quadricœur conseillé)"], ["Mémoire", "4 Go (8 Go conseillés)"],
@@ -147,9 +167,11 @@ T = {
     "legal": ["Éditeur : <a href=\"{studio}\">Tommy Studio</a>.",
               "Hébergement du site : Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis.",
               "Téléchargements : GitHub. Services du jeu : Supabase (base de données, Paris), Sentry (rapports de plantage, Union européenne), Stripe (paiements)."],
-    "foot": "Cavale · un jeu <a href=\"{studio}\">Tommy Studio</a> · <a href=\"#confidentialite\">Confidentialité et mentions légales</a>",
+    "foot": "Cavale · un jeu <a href=\"{studio}\">Tommy Studio</a> · <a href=\"/confidentialite/\">Confidentialité et mentions légales</a>",
+    "priv_title": "Confidentialité et mentions légales · Cavale", "priv_back": "← Retour à Cavale", "priv_path": "/confidentialite/",
+    "priv_file": "confidentialite/index.html",
     "credits": "Personnages et décors : Quaternius (CC0) · Bâtiments et décors : Kenney et KayKit (CC0) · Armes, tenues et objets : Meshy AI · Illustrations : Higgsfield · Drapeaux : flag-icons (MIT) · Polices : Inter et Archivo Black (OFL) · Moteur : Godot",
-    "ids": {"jeu": "jeu", "camps": "camps", "maps": "maps", "images": "images", "config": "configuration", "installer": "installer",
+    "ids": {"jeu": "jeu", "camps": "camps", "shop": "boutique", "maps": "maps", "images": "images", "config": "configuration", "installer": "installer",
             "faq": "faq", "telecharger": "telecharger", "priv": "confidentialite"},
 },
 "en": {
@@ -161,8 +183,8 @@ T = {
     "og_alt": "Cavale: a rebel with a rocket launcher facing a Unit officer with a Railgun",
     "genre": "Arena shooter",
     "skip": "Skip to download",
-    "nav": [["#game", "The game"], ["#factions", "Factions"], ["#maps", "Maps"], ["#screenshots", "Screenshots"],
-            ["#install", "Install"], ["#faq", "FAQ"], ["#download", "Download"]],
+    "nav": [["#game", "The game"], ["#factions", "Factions"], ["#shop", "Shop"], ["#maps", "Maps"], ["#screenshots", "Screenshots"],
+            ["#faq", "FAQ"], ["#download", "Download"]],
     "nav_label": "Page sections", "dl_short": "Download",
     "hero_alt": "A rebel with a rocket launcher facing a Unit officer armed with a Railgun, in a suburban street at night",
     "unit": "The Unit", "vs": "vs", "res": "the Resistance",
@@ -175,38 +197,42 @@ T = {
     "jeu_h": "A fast arena FPS, no pay-to-win",
     "jeu_lead": "Jump, glide, sprint, bounce off walls: it's all about skill. Your weapon depends on the ground under your feet, "
                 "and the shop only sells looks. Both factions are perfectly balanced.",
+    "modes_h": "Four modes, from duels to 5v5",
     "modes": [
-        ["1v1", "", "Showdown", "A duel with 3 lives and 4 rockets, while tear gas closes in on the arena. First to 13 rounds."],
-        ["2v2", "", "Duos", "Map control: Donuts, bulletproof vests, Railgun, Katana and Arc cannon to pick up."],
-        ["3v3", "", "Escape", "One heavily armed attacker against three guards: they must reach the post before time runs out."],
-        ["5v5", "o", "The Convoy", "Push the locomotive along the rails to the finish, or stop the other team from getting there. "
-         "Railgun on attack, rocket launcher on defense, 1 HP for everyone. Then swap roles: beat the clock."],
-        ["Free play", "", "Academy", "Free-for-all against bots, to practice jumping and aiming."],
+        ["1v1", "maps/cratere", "Showdown", "A 3-life duel while tear gas closes in on the arena."],
+        ["2v2", "maps/medina", "Duos", "Map control: weapons and items to pick up."],
+        ["3v3", "maps/bastion", "Escape", "One heavily armed escapee against three guards: reach the post or fall."],
+        ["5v5", "maps/triage", "The Convoy", "Escort the gold train to the finish… or stop it."],
     ],
-    "features": [
-        ["Online games", "", "Join a public game from the list, even one already in progress: you take a bot's place. "
-         "Or host your own, up to 10 players and 8 spectators, with text and voice chat. The host can pause and change the map."],
-        ["Tournaments", "new", "Create your own 1v1 tournament (4, 8 or 16 players) with tickets to win, or sign up for other players' tournaments. "
-         "Random bracket, one-click matches, results confirmed by both players."],
-        ["Studio", "new", "Your last 10 games are recorded: rewatch them from every angle (player view, chase cam, free camera), "
-         "in slow motion or fast forward, keep the best ones and send them to friends."],
-        ["Ranks and leaderboard", "", "One rank per format (1v1, 2v2, 3v3, 5v5): +1 reputation per win, −1 per loss or quit. "
-         "Online leaderboard, with your position and flag shown next to your nickname."],
-        ["Map editor", "", "Build your arenas block by block, sculpt hills with a brush and paint them (grass, rock, snow, mud…), "
-         "with hundreds of props, doors, elevators, water and teleporters, and adjustable lighting. "
-         "Publish your maps to \"Community maps\", where everyone can play and rate them."],
-        ["Grappling hook, jetpack and portals", "", "Swing on the grappling hook, grind on rails, go through portals, grab a jetpack or spring sneakers: "
-         "every map has its shortcuts. Keyboard and mouse or controller."],
-        ["Shop and challenges", "", "Daily and weekly challenges, login streaks, achievements and safes to blow up: "
-         "the tickets you earn buy outfits and weapon skins (including the color of your shots). Cosmetic only."],
+    "academie": "And the <strong>Academy</strong>: free-for-all against bots, to practice jumping and aiming.",
+    "feats": [
+        ["online", "Online games", "", "Join a game in progress or host your own: up to 10 players and 8 spectators, text and voice chat."],
+        ["trophy", "Tournaments", "", "Create your own 1v1 tournament, 4 to 16 players, with tickets to win."],
+        ["film", "Studio", "", "Your last 10 games recorded, to rewatch from every angle and share."],
+        ["editor", "Map editor", "", "Build, sculpt and light your arenas, then publish them for the whole community."],
+        ["move", "Grappling hook, rails and portals", "", "Jetpack, spring sneakers, flips off launch pads: every map has its shortcuts."],
+        ["target", "Challenges and achievements", "", "Daily and weekly challenges, login streaks, safes to blow up."],
     ],
+    "rangs_h": "Climb from Bronze to Emerald",
+    "rangs_p": "One rank per format (1v1, 2v2, 3v3, 5v5), run by the server: +1 per win, −1 per loss or quit. Your position shows next to your nickname.",
+    "shop_h": "A 100% cosmetic shop",
+    "shop_lead": "Outfits and weapon skins, from Common to Legendary, bought with tickets earned by playing. No in-game advantage.",
+    "shop": [["boutique/sentinelle", "Sentinel", "Legendary Unit outfit"],
+             ["boutique/etincelle", "Spark", "Legendary Resistance outfit"]],
+    "shop_skins": "Animated weapon skins: Galaxy, Northern Lights, Ember, Ocean…",
+    "shop_skins_alt": "The in-game shop, Railgun tab, with the Emerald, Ocean and Northern Lights skins",
+    "maps_more_h": "+ community maps",
+    "maps_more_p": "Built with the editor and shared online.",
     "rangs_alt": "Rank badges",
     "maps_h": "Eleven maps, eleven moods",
     "maps_lead": "Every map has its own sky and light. And the built-in editor lets you build your own.",
     "images_h": "Screenshots", "images_lead": "In-game captures.",
     "shots": [["convoi", "The Convoy at the Rail Yard: the locomotive and its wagon of gold bars", "The Convoy · Rail Yard"],
+              ["legendaire", "A player in the legendary Spark outfit, Railgun in hand", "Legendary Spark outfit"],
               ["cratere", "Showdown at Crater during a storm", "Showdown · Crater"],
-              ["piliers", "Showdown at Pillar at sunset", "Showdown · Pillar"]],
+              ["go", "The \"GO!\" at the start of a round, in Duos", "Round start · Duos"],
+              ["piliers", "Showdown at Pillar at sunset", "Showdown · Pillar"],
+              ["accueil", "The game's home screen", "The home screen"]],
     "req_h": "System requirements",
     "req_lead": "Cavale runs on most PCs, including laptops without a dedicated graphics card (on low quality, picked automatically).",
     "req": [["OS", "Windows 10 or 11, 64-bit"], ["Processor", "Dual core 2 GHz (quad core recommended)"], ["Memory", "4 GB (8 GB recommended)"],
@@ -259,9 +285,11 @@ T = {
     "legal": ["Publisher: <a href=\"{studio}\">Tommy Studio</a>.",
               "Website hosting: Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA.",
               "Downloads: GitHub. Game services: Supabase (database, Paris), Sentry (crash reports, European Union), Stripe (payments)."],
-    "foot": "Cavale · a <a href=\"{studio}\">Tommy Studio</a> game · <a href=\"#privacy\">Privacy and legal notice</a>",
+    "foot": "Cavale · a <a href=\"{studio}\">Tommy Studio</a> game · <a href=\"/en/privacy/\">Privacy and legal notice</a>",
+    "priv_title": "Privacy and legal notice · Cavale", "priv_back": "← Back to Cavale", "priv_path": "/en/privacy/",
+    "priv_file": "en/privacy/index.html",
     "credits": "Characters and props: Quaternius (CC0) · Buildings and props: Kenney and KayKit (CC0) · Weapons, outfits and objects: Meshy AI · Illustrations: Higgsfield · Flags: flag-icons (MIT) · Fonts: Inter and Archivo Black (OFL) · Engine: Godot",
-    "ids": {"jeu": "game", "camps": "factions", "maps": "maps", "images": "screenshots", "config": "requirements", "installer": "install",
+    "ids": {"jeu": "game", "camps": "factions", "shop": "shop", "maps": "maps", "images": "screenshots", "config": "requirements", "installer": "install",
             "faq": "faq", "telecharger": "download", "priv": "privacy"},
 },
 }
@@ -304,33 +332,29 @@ def page(lang):
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a.replace('href="#', f'href="{url}#')}}
         for q, a in t["faq"]]}
     modes = "\n      ".join(
-        f'<div class="card"><span class="tag{" o" if c else ""}">{e(tag)}</span><h3>{e(h)}</h3><p>{e(p)}</p></div>'
-        for tag, c, h, p in t["modes"])
-    new_lbl = "Nouveau" if lang == "fr" else "New"
-    feats = []
-    for h, new, p in t["features"]:
-        extra = ""
-        if h.startswith(("Rangs", "Ranks")):
-            extra = '\n        <div class="rang-imgs">' + "".join(
-                f'<figure><img width="52" height="52" src="/img/rangs/{f}.png" alt="" loading="lazy">{e(fr if lang == "fr" else en)}{" " + str(n) if n else ""}</figure>'
-                for f, fr, en, n in RANGS) + "</div>"
-        badge = f' <span class="nouveau">{new_lbl}</span>' if new else ""
-        feats.append(f'<div class="card"><h3>{e(h)}{badge}</h3><p>{e(p)}</p>{extra}</div>')
-    feats = "\n      ".join(feats)
+        f'<div class="mode">{picture(img + ".jpg", h, 1280, 720)}<div><span class="tag">{e(tag)}</span><h3>{e(h)}</h3><p>{e(p)}</p></div></div>'
+        for tag, img, h, p in t["modes"])
+    feats = "\n      ".join(
+        f'<div class="feat"><span class="ico">{icon(ic)}</span><h3>{e(h)}</h3><p>{e(p)}</p></div>'
+        for ic, h, _new, p in t["feats"])
+    rangs = "".join(
+        f'<figure><img width="64" height="64" src="/img/rangs/{f}.png" alt="" loading="lazy">'
+        f'<figcaption>{e(fr if lang == "fr" else en)}</figcaption></figure>'
+        for f, fr, en, n in RANGS)
+    shop = "\n      ".join(
+        f'<figure class="legend">{picture(img + ".jpg", n + " · " + c, 600, 800)}<figcaption><span>{e(c)}</span><strong>{e(n)}</strong></figcaption></figure>'
+        for img, n, c in t["shop"])
     maps = "\n      ".join(
         f'<figure>{picture(f"maps/{f}.jpg", (fr if lang == "fr" else en), 768, 432)}'
         f'<figcaption>{e(fr if lang == "fr" else en)} <span>· {fmt_} · {e(af if lang == "fr" else ae)}</span></figcaption></figure>'
         for f, fr, en, fmt_, af, ae in MAPS)
+    maps += f'\n      <div class="map-more"><strong>{e(t["maps_more_h"])}</strong><span>{e(t["maps_more_p"])}</span></div>'
     shots = "\n      ".join(f'<figure>{picture(f + ".jpg", alt, 1280, 720)}<figcaption>{e(cap)}</figcaption></figure>'
                            for f, alt, cap in t["shots"])
     req = "\n      ".join(f'<tr><th scope="row">{e(k)}</th><td>{e(fmt(v))}</td></tr>' for k, v in t["req"])
     steps = "\n      ".join(f'<li><strong>{e(a)}</strong> <span>{e(b)}</span></li>' for a, b in t["steps"])
     blocked = "\n        ".join(f"<li>{fmt(x)}</li>" for x in t["blocked"])
     faq = "\n    ".join(f'<details><summary>{e(q)}</summary><p>{a}</p></details>' for q, a in t["faq"])
-    priv = "\n      ".join(f'<div class="card"><h3>{e(h)}</h3><p>{e(p)}</p></div>' for h, p in t["priv"])
-    abuse = "\n      ".join(f"<li>{e(x)}</li>" for x in t["abuse"])
-    site = "\n      ".join(f"<li>{fmt(x)}</li>" for x in t["site"])
-    legal = "\n      ".join(f"<li>{fmt(x)}</li>" for x in t["legal"])
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -418,16 +442,33 @@ def page(lang):
   <div class="wrap">
     <h2>{e(t["jeu_h"])}</h2>
     <p class="lead">{e(t["jeu_lead"])}</p>
-    <div class="grid">
+    <h3 class="sub">{e(t["modes_h"])}</h3>
+    <div class="modes">
       {modes}
     </div>
-    <div class="grid" style="margin-top:18px">
+    <p class="aside">{t["academie"]}</p>
+    <div class="feats">
       {feats}
+    </div>
+    <div class="rangs-band">
+      <div><h3>{e(t["rangs_h"])}</h3><p>{e(t["rangs_p"])}</p></div>
+      <div class="rangs">{rangs}</div>
     </div>
   </div>
 </section>
 
-<section id="{i["maps"]}" style="padding-top:0">
+<section id="{i["shop"]}" class="shop">
+  <div class="wrap">
+    <h2>{e(t["shop_h"])}</h2>
+    <p class="lead">{e(t["shop_lead"])}</p>
+    <div class="shop-grid">
+      {shop}
+      <figure class="skins">{picture("boutique/skins.jpg", t["shop_skins_alt"], 1280, 627)}<figcaption>{e(t["shop_skins"])}</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="{i["maps"]}">
   <div class="wrap">
     <h2>{e(t["maps_h"])}</h2>
     <p class="lead">{e(t["maps_lead"])}</p>
@@ -447,23 +488,22 @@ def page(lang):
   </div>
 </section>
 
-<section id="{i["config"]}" style="padding-top:0">
-  <div class="wrap">
-    <h2>{e(t["req_h"])}</h2>
-    <p class="lead">{e(t["req_lead"])}</p>
-    <table class="req">
-      {req}
-    </table>
-  </div>
-</section>
-
-<section id="{i["installer"]}" style="padding-top:0">
-  <div class="wrap">
-    <h2>{e(t["inst_h"])}</h2>
-    <p class="lead">{e(t["inst_lead"])}</p>
-    <ol class="steps">
-      {steps}
-    </ol>
+<section class="setup" style="padding-top:0">
+  <div class="wrap two-col">
+    <div id="{i["installer"]}">
+      <h2>{e(t["inst_h"])}</h2>
+      <p class="lead">{e(t["inst_lead"])}</p>
+      <ol class="steps">
+        {steps}
+      </ol>
+    </div>
+    <div id="{i["config"]}">
+      <h2>{e(t["req_h"])}</h2>
+      <p class="lead">{e(t["req_lead"])}</p>
+      <table class="req">
+        {req}
+      </table>
+    </div>
   </div>
 </section>
 
@@ -497,11 +537,59 @@ def page(lang):
   </div>
 </section>
 
-<section id="{i["priv"]}" class="legal" style="padding-top:24px">
+</main>
+
+<footer>
   <div class="wrap">
-    <h2>{e(t["priv_h"])}</h2>
+    <span>{fmt(t["foot"])} · <a href="{DISCORD}" rel="noopener">Discord</a> · <a href="{ITCH}" rel="noopener">itch.io</a> · <a href="{o["path"]}" hreflang="{t["other"]}" lang="{t["other"]}">{e(t["other_label"])}</a></span>
+    <span>{e(t["credits"])}</span>
+  </div>
+</footer>
+
+</body>
+</html>
+'''
+
+
+def page_priv(lang):
+    """Page « Confidentialité et mentions légales » (à part, pour alléger la page d'accueil)."""
+    t = T[lang]
+    o = T[t["other"]]
+    url = SITE + t["priv_path"]
+    priv = "\n      ".join(f'<div class="card"><h3>{e(h)}</h3><p>{e(p)}</p></div>' for h, p in t["priv"])
+    abuse = "\n      ".join(f"<li>{e(x)}</li>" for x in t["abuse"])
+    site = "\n      ".join(f"<li>{fmt(x)}</li>" for x in t["site"])
+    legal = "\n      ".join(f"<li>{fmt(x)}</li>" for x in t["legal"])
+    return f'''<!doctype html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(t["priv_title"])}</title>
+<meta name="description" content="{e(t["priv_lead"])}">
+<link rel="canonical" href="{url}">
+<link rel="alternate" hreflang="fr" href="{SITE}/confidentialite/">
+<link rel="alternate" hreflang="en" href="{SITE}/en/privacy/">
+<meta name="theme-color" content="#0b0f1c">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" href="/img/icone.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <img src="/img/icone.png" alt="" width="34" height="34">
+    <a class="brand" href="{t["path"]}">CAVALE</a>
+    <a class="back" href="{t["path"]}">{e(t["priv_back"])}</a>
+    <a class="lang" href="{o["priv_path"]}" hreflang="{t["other"]}" lang="{t["other"]}" title="{e(o["priv_title"])}">{t["other_short"]}</a>
+  </div>
+</header>
+<main>
+<section class="legal">
+  <div class="wrap">
+    <h1 class="page-h">{e(t["priv_h"])}</h1>
     <p class="lead">{e(t["priv_lead"])}</p>
-    <div class="grid">
+    <div class="legal-grid">
       {priv}
     </div>
     <h3>{e(t["abuse_h"])}</h3>
@@ -519,14 +607,12 @@ def page(lang):
   </div>
 </section>
 </main>
-
 <footer>
   <div class="wrap">
-    <span>{fmt(t["foot"])} · <a href="{DISCORD}" rel="noopener">Discord</a> · <a href="{ITCH}" rel="noopener">itch.io</a> · <a href="{o["path"]}" hreflang="{t["other"]}" lang="{t["other"]}">{e(t["other_label"])}</a></span>
+    <span>{fmt(t["foot"])}</span>
     <span>{e(t["credits"])}</span>
   </div>
 </footer>
-
 </body>
 </html>
 '''
@@ -536,6 +622,8 @@ def sitemap():
     from datetime import date
     today = date.today().isoformat()
     urls = []
+    for path in ("/confidentialite/", "/en/privacy/"):
+        urls.append(f"  <url>\n    <loc>{SITE}{path}</loc>\n    <lastmod>{today}</lastmod>\n  </url>")
     for lang in ("fr", "en"):
         urls.append(f'''  <url>
     <loc>{SITE}{T[lang]["path"]}</loc>
@@ -556,5 +644,9 @@ if __name__ == "__main__":
         os.makedirs(os.path.dirname(path), exist_ok=True)
         open(path, "w", encoding="utf-8").write(page(lang))
         print("écrit", T[lang]["file"])
+        path = os.path.join(root, T[lang]["priv_file"])
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        open(path, "w", encoding="utf-8").write(page_priv(lang))
+        print("écrit", T[lang]["priv_file"])
     open(os.path.join(root, "sitemap.xml"), "w", encoding="utf-8").write(sitemap())
     print("écrit sitemap.xml")
