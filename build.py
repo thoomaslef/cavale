@@ -7,8 +7,8 @@ import html
 import json
 import os
 
-VERSION = "0.9.13"
-TAILLE_MO = 156
+VERSION = "0.9.14"
+TAILLE_MO = 179
 SITE = "https://cavale-nine.vercel.app"
 ZIP = "https://github.com/thoomaslef/cavale/releases/latest/download/Cavale-windows.zip"
 ZIP_GODOT = "https://github.com/thoomaslef/cavale/releases/latest/download/Cavale-windows-godot.zip"
