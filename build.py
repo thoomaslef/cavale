@@ -7,7 +7,7 @@ import html
 import json
 import os
 
-VERSION = "0.9.14"
+VERSION = "0.9.15"
 TAILLE_MO = 179
 SITE = "https://cavale-nine.vercel.app"
 ZIP = "https://github.com/thoomaslef/cavale/releases/latest/download/Cavale-windows.zip"
