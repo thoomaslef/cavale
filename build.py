@@ -10,11 +10,11 @@ import html
 import json
 import os
 
-VERSION = "0.9.15"
-TAILLE_MO = 179
+VERSION = "0.9.16"
+TAILLE_MO = 201
 MOTEUR = "4.7.1"
-SHA256_GODOT = "2ddec14b3a821a06bb927c844eef58d9b258c56da607da419100d5936540bca4"  # Cavale-windows-godot.zip (mise à jour du jeu)
-SHA256_ZIP = "1bbcf2573fb1f5b4c90bd216d41e8c394bf41ba9205fa4807a7e2da1f19971a2"    # Cavale-windows.zip (launcher)
+SHA256_GODOT = "8218b234694862d5a7574dc7bef845969da52246e3cded0b9e03644f31bdbd4a"  # Cavale-windows-godot.zip (mise à jour du jeu)
+SHA256_ZIP = "fe2e37840686078188d7a1df0ad315ca2e2757d92792f08007d124fd80d8dad5"    # Cavale-windows.zip (launcher)
 SITE = "https://cavale-nine.vercel.app"
 ZIP = "https://github.com/thoomaslef/cavale/releases/latest/download/Cavale-windows.zip"
 ZIP_GODOT = "https://github.com/thoomaslef/cavale/releases/latest/download/Cavale-windows-godot.zip"
