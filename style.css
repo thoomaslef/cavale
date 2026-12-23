@@ -139,7 +139,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: 
 .discord:hover, .discord:focus-visible { background: #4752C4; }
 .discord-btn { color: #c9ceff; border-color: #5865F2; }
 .discord-btn svg { vertical-align: -4px; }
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   header.top nav { display: none; }
   header.top .dl-mobile { display: inline; }
 }
