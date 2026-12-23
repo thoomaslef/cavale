@@ -102,7 +102,7 @@ T = {
     "shop": [["boutique/sentinelle", "Sentinelle", "Tenue légendaire de l'Unité"],
              ["boutique/etincelle", "Étincelle", "Tenue légendaire de la Résistance"]],
     "shop_skins": "Skins d'armes animés : Galaxie, Aurore boréale, Braise, Océan…",
-    "shop_skins_alt": "La boutique du jeu, onglet Railgun, avec les skins Émeraude, Océan et Aurore boréale",
+    "shop_skins_alt": "Six skins d'armes : Titan, Empereur, Sceptre de feu, Braise, Galaxie et Océan",
     "maps_more_h": "+ les maps de la communauté",
     "maps_more_p": "Créées avec l'éditeur et partagées en ligne.",
     "rangs_alt": "Badges des rangs",
@@ -110,7 +110,7 @@ T = {
     "maps_lead": "Chaque map a son ciel et sa lumière. Et l'éditeur intégré permet de construire les tiennes.",
     "images_h": "Images", "images_lead": "Captures du jeu.",
     "shots": [["convoi", "Le Convoi à la Gare de Triage : la locomotive et son wagon de lingots", "Le Convoi · Gare de Triage"],
-              ["legendaire", "Un joueur en tenue légendaire Étincelle, Railgun en main", "Tenue légendaire Étincelle"],
+              ["legendaire", "Un joueur de la Résistance en tenue Étincelle, lance-roquettes Titan en main", "Tenue Étincelle"],
               ["cratere", "Règlement de comptes au Cratère sous l'orage", "Règlement de comptes · Cratère"],
               ["go", "Le « GO ! » du début de manche, en Binômes", "Début de manche · Binômes"],
               ["piliers", "Règlement de comptes à Pillar au coucher du soleil", "Règlement de comptes · Pillar"],
@@ -220,7 +220,7 @@ T = {
     "shop": [["boutique/sentinelle", "Sentinel", "Legendary Unit outfit"],
              ["boutique/etincelle", "Spark", "Legendary Resistance outfit"]],
     "shop_skins": "Animated weapon skins: Galaxy, Northern Lights, Ember, Ocean…",
-    "shop_skins_alt": "The in-game shop, Railgun tab, with the Emerald, Ocean and Northern Lights skins",
+    "shop_skins_alt": "Six weapon skins: Titan, Emperor, Fire scepter, Ember, Galaxy and Ocean",
     "maps_more_h": "+ community maps",
     "maps_more_p": "Built with the editor and shared online.",
     "rangs_alt": "Rank badges",
@@ -228,7 +228,7 @@ T = {
     "maps_lead": "Every map has its own sky and light. And the built-in editor lets you build your own.",
     "images_h": "Screenshots", "images_lead": "In-game captures.",
     "shots": [["convoi", "The Convoy at the Rail Yard: the locomotive and its wagon of gold bars", "The Convoy · Rail Yard"],
-              ["legendaire", "A player in the legendary Spark outfit, Railgun in hand", "Legendary Spark outfit"],
+              ["legendaire", "A Resistance player in the Spark outfit, holding the Titan rocket launcher", "Spark outfit"],
               ["cratere", "Showdown at Crater during a storm", "Showdown · Crater"],
               ["go", "The \"GO!\" at the start of a round, in Duos", "Round start · Duos"],
               ["piliers", "Showdown at Pillar at sunset", "Showdown · Pillar"],
@@ -381,7 +381,7 @@ def page(lang):
 <meta name="twitter:title" content="{e(t["title"])}">
 <meta name="twitter:description" content="{e(t["og_desc"])}">
 <meta name="twitter:image" content="{SITE}/img/partage.jpg">
-<meta name="theme-color" content="#0b0f1c">
+<meta name="theme-color" content="#111214">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" href="/img/icone.png">
 <link rel="apple-touch-icon" href="/img/icone.png">
@@ -416,7 +416,7 @@ def page(lang):
 <div class="hero">
   {picture("hero.jpg", t["hero_alt"], 1920, 1080, lazy=False)}
   <div class="wrap">
-    <h1 class="logo"><picture><source srcset="/img/logo.webp" type="image/webp"><img src="/img/logo.png" alt="Cavale" width="900" height="465"></picture></h1>
+    <h1 class="logo"><picture><source srcset="/img/logo.webp" type="image/webp"><img src="/img/logo.png" alt="Cavale" width="900" height="253"></picture></h1>
     <p class="camps"><span class="u">{e(t["unit"])}</span> <span class="vs">{e(t["vs"])}</span> <span class="r">{e(t["res"])}</span></p>
     <div class="cta">
       <a class="btn main" href="{ZIP}">
@@ -463,7 +463,7 @@ def page(lang):
     <p class="lead">{e(t["shop_lead"])}</p>
     <div class="shop-grid">
       {shop}
-      <figure class="skins">{picture("boutique/skins.jpg", t["shop_skins_alt"], 1280, 627)}<figcaption>{e(t["shop_skins"])}</figcaption></figure>
+      <figure class="skins">{picture("boutique/skins.jpg", t["shop_skins_alt"], 1280, 934)}<figcaption>{e(t["shop_skins"])}</figcaption></figure>
     </div>
   </div>
 </section>
@@ -570,7 +570,7 @@ def page_priv(lang):
 <link rel="canonical" href="{url}">
 <link rel="alternate" hreflang="fr" href="{SITE}/confidentialite/">
 <link rel="alternate" hreflang="en" href="{SITE}/en/privacy/">
-<meta name="theme-color" content="#0b0f1c">
+<meta name="theme-color" content="#111214">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" href="/img/icone.png">
 <link rel="stylesheet" href="/style.css">
