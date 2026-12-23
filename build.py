@@ -10,11 +10,11 @@ import html
 import json
 import os
 
-VERSION = "0.9.16"
+VERSION = "0.9.17"
 TAILLE_MO = 201
 MOTEUR = "4.7.1"
-SHA256_GODOT = "8218b234694862d5a7574dc7bef845969da52246e3cded0b9e03644f31bdbd4a"  # Cavale-windows-godot.zip (mise à jour du jeu)
-SHA256_ZIP = "fe2e37840686078188d7a1df0ad315ca2e2757d92792f08007d124fd80d8dad5"    # Cavale-windows.zip (launcher)
+SHA256_GODOT = "01618858bdad3d705603923216bcc84d9d724c44535617eca538487a21b61db1"  # Cavale-windows-godot.zip (mise à jour du jeu)
+SHA256_ZIP = "467ea0b0679b73cdf507cc4765dcd820955f182e3d1f995c186588e1da9851f1"    # Cavale-windows.zip (launcher)
 SITE = "https://cavale-nine.vercel.app"
 ZIP = "https://github.com/thoomaslef/cavale/releases/latest/download/Cavale-windows.zip"
 ZIP_GODOT = "https://github.com/thoomaslef/cavale/releases/latest/download/Cavale-windows-godot.zip"
@@ -94,10 +94,10 @@ T = {
         ["nova", "violet", "Dalles violettes", "Nova", "Des orbes de plasma qui rebondissent, puis explosent en grand.",
          ["2 orbes", "gros rayon"]],
     ],
-    "armes_plus": [["katana", "Katana", "Bondis et tranche, au corps à corps."], ["tempete", "Tempête", "Fusil d'assaut, 30 balles."],
+    "armes_plus": [["katana", "Katana", "Bondis, tranche, et renvoie les tirs au bon moment."], ["tempete", "Tempête", "Fusil d'assaut, 30 balles."],
                    ["arc", "Canon Arc", "Un arc électrique qui s'accroche à la cible."]],
     "armes_plus_p": "<strong>Et aussi à ramasser</strong>, en Binômes et dans les maps de la communauté : mitraillette Furet, "
-                    "sniper Faucon, pistolet Vipère, et les grenades propres à chaque camp.",
+                    "sniper Faucon, pistolet Vipère, fusil à pompe Bélier, et les grenades propres à chaque camp.",
     "news_h": "Quoi de neuf dans la {v}", "news_more": "Voir toute la liste",
     "jeu_h": "Un FPS d'arène nerveux, sans pay-to-win",
     "jeu_lead": "Sauter, planer, sprinter, rebondir sur les murs : tout se joue à l'adresse. Chaque arme dépend du sol sous tes pieds, "
@@ -228,10 +228,10 @@ T = {
         ["nova", "violet", "Purple tiles", "Nova", "Plasma orbs that bounce, then blow up big.",
          ["2 orbs", "wide blast"]],
     ],
-    "armes_plus": [["katana", "Katana", "Lunge in and slice, up close."], ["tempete", "Storm", "Assault rifle, 30 rounds."],
+    "armes_plus": [["katana", "Katana", "Lunge in, slice, and deflect shots with good timing."], ["tempete", "Storm", "Assault rifle, 30 rounds."],
                    ["arc", "Arc Cannon", "An electric arc that latches onto its target."]],
     "armes_plus_p": "<strong>Also up for grabs</strong>, in Duos and on community maps: Ferret SMG, "
-                    "Hawk sniper rifle, Viper pistol, and each faction's own grenades.",
+                    "Hawk sniper rifle, Viper pistol, Ram pump shotgun, and each faction's own grenades.",
     "news_h": "What's new in {v}", "news_more": "See the full list",
     "jeu_h": "A fast arena FPS, no pay-to-win",
     "jeu_lead": "Jump, glide, sprint, bounce off walls: it's all about skill. Your weapon depends on the ground under your feet, "

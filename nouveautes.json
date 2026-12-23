@@ -1,5 +1,20 @@
 [
  {
+  "version": "0.9.17",
+  "fr": [
+   "Katana : clic droit pour parer. Lève la lame juste avant l'impact et la roquette, la Nova, la grenade, le tir de Rail ou la balle repart là où tu vises",
+   "Tutoriel : une étape pour s'entraîner à renvoyer une roquette",
+   "Nouvelle arme : le Bélier, un fusil à pompe à 6 cartouches, dévastateur de près et presque inoffensif de loin. Il se pose sur les maps avec l'éditeur",
+   "Bélier : 3 succès, un défi du jour et un défi de la semaine"
+  ],
+  "en": [
+   "Katana: right-click to parry. Raise the blade just before impact and the rocket, Nova, grenade, Rail shot or bullet flies back where you aim",
+   "Tutorial: a step to practice deflecting a rocket",
+   "New weapon: the Ram, a 6-shell pump shotgun, devastating up close and almost harmless from afar. Place it on maps with the editor",
+   "Ram: 3 achievements, a daily challenge and a weekly challenge"
+  ]
+ },
+ {
   "version": "0.9.16",
   "fr": [
    "Tutoriel : un parcours de 2 minutes qui montre comment bouger et comment le sol choisit ton arme, avec 100 billets à la clé",
@@ -110,41 +125,6 @@
    "Rendering: the comic style (black outlines) is removed",
    "Bomb and vault: no more floating text above them",
    "All official maps are now credited to Tommy"
-  ]
- },
- {
-  "version": "0.9.13",
-  "fr": [
-   "Glissade : nouvelle animation, le corps part en arrière, jambe tendue devant, la vue s'incline et de la poussière s'envole",
-   "Évasion (3c3) : les cases violettes donnent maintenant le Nova, à l'évadé comme aux gardiens",
-   "Éditeur : 29 nouveaux blocs, dans quatre sections",
-   "Formes : demi-bloc, dalle, pilier, poutre, mur à fenêtre, mur à porte, arche, demi-rampes, rampes d'angle, toit",
-   "Jeu : glace, boue, rebond, tapis roulant, échelle, mur cassable, grille (on tire au travers), mur invisible",
-   "Décor : panneau lumineux, grille au sol, vitre teintée, lave figée, feuillage",
-   "Danger : lave, piques, sol électrifié, vide mortel (les bots les évitent)",
-   "Accueil : le nombre de joueurs en ligne s'affiche en bas à droite",
-   "Correction : après un changement de mode ou de map en cours de partie, un joueur pouvait devenir invisible pour les autres",
-   "Écran de chargement : image et nom de la map, jusqu'à ce que tous les joueurs soient prêts",
-   "Nouveaux décors dans l'éditeur : 1 285 modèles (nature, Noël et neige, banlieue, camp de survie, meubles, salle de bain, cuisine, entraînement, donjon, château, Halloween, base spatiale)",
-   "Jeu plus léger : téléchargement réduit d'environ 30 Mo, textures plus nettes de loin",
-   "Éditeur : Espace pose l'objet sous la souris et le garde en main pour en poser un autre à côté",
-   "Éditeur : taille des carrés de la grille réglable (2 m, 1 m, 50 cm, 25 cm) pour poser les objets plus précisément"
-  ],
-  "en": [
-   "Slide: new animation, the body leans back with the front leg stretched out, the view tilts and dust flies up",
-   "Escape (3v3): purple tiles now give the Nova, to the escapee and the guards alike",
-   "Editor: 29 new blocks, in four sections",
-   "Shapes: half block, slab, pillar, beam, window wall, door wall, arch, half-ramps, corner ramps, roof",
-   "Gameplay: ice, mud, bounce, conveyor belt, ladder, breakable wall, grate (shoot through it), invisible wall",
-   "Decor: light panel, floor grate, tinted glass, cooled lava, foliage",
-   "Danger: lava, spikes, electrified floor, deadly void (bots avoid them)",
-   "Home screen: the number of players online is shown at the bottom right",
-   "Fix: after changing mode or map during a match, a player could become invisible to the others",
-   "Loading screen: map picture and name, until every player is ready",
-   "New decor in the editor: 1,285 models (nature, Christmas and snow, suburbs, survival camp, furniture, bathroom, kitchen, training, dungeon, castle, Halloween, space base)",
-   "Lighter game: about 30 MB less to download, sharper textures at a distance",
-   "Editor: Space places the object under the mouse and keeps it in hand to place another next to it",
-   "Editor: adjustable grid square size (2 m, 1 m, 50 cm, 25 cm) to place objects more precisely"
   ]
  }
 ]
