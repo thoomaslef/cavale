@@ -94,8 +94,9 @@ T = {
         ["nova", "violet", "Dalles violettes", "Nova", "Des orbes de plasma qui rebondissent, puis explosent en grand.",
          ["2 orbes", "gros rayon"]],
     ],
-    "armes_plus": [["katana", "Katana", "Bondis et tranche, au corps à corps."], ["tempete", "Tempête", "Fusil d'assaut, 30 balles."]],
-    "armes_plus_p": "<strong>Et aussi à ramasser</strong>, en Binômes et dans les maps de la communauté : canon Arc, mitraillette Furet, "
+    "armes_plus": [["katana", "Katana", "Bondis et tranche, au corps à corps."], ["tempete", "Tempête", "Fusil d'assaut, 30 balles."],
+                   ["arc", "Canon Arc", "Un arc électrique qui s'accroche à la cible."]],
+    "armes_plus_p": "<strong>Et aussi à ramasser</strong>, en Binômes et dans les maps de la communauté : mitraillette Furet, "
                     "sniper Faucon, pistolet Vipère, et les grenades propres à chaque camp.",
     "news_h": "Quoi de neuf dans la {v}", "news_more": "Voir toute la liste",
     "jeu_h": "Un FPS d'arène nerveux, sans pay-to-win",
@@ -227,8 +228,9 @@ T = {
         ["nova", "violet", "Purple tiles", "Nova", "Plasma orbs that bounce, then blow up big.",
          ["2 orbs", "wide blast"]],
     ],
-    "armes_plus": [["katana", "Katana", "Lunge in and slice, up close."], ["tempete", "Storm", "Assault rifle, 30 rounds."]],
-    "armes_plus_p": "<strong>Also up for grabs</strong>, in Duos and on community maps: Arc cannon, Ferret SMG, "
+    "armes_plus": [["katana", "Katana", "Lunge in and slice, up close."], ["tempete", "Storm", "Assault rifle, 30 rounds."],
+                   ["arc", "Arc Cannon", "An electric arc that latches onto its target."]],
+    "armes_plus_p": "<strong>Also up for grabs</strong>, in Duos and on community maps: Ferret SMG, "
                     "Hawk sniper rifle, Viper pistol, and each faction's own grenades.",
     "news_h": "What's new in {v}", "news_more": "See the full list",
     "jeu_h": "A fast arena FPS, no pay-to-win",
