@@ -2,13 +2,19 @@
 """Construit les pages du site à partir d'une seule mise en page et des textes de chaque langue :
    index.html (français) et en/index.html (anglais).
    python3 build.py
-Pour une nouvelle version du jeu : changer VERSION, TAILLE_MO et SHA256 ci-dessous (et version.json), relancer."""
+Pour une nouvelle version du jeu : changer VERSION, TAILLE_MO et les deux empreintes ci-dessous, relancer.
+version.json (lu par le jeu et par le launcher) est écrit par ce script. Les notes de version viennent de
+nouveautes.json, exporté depuis le jeu (Arena : python3 tools/notes_json.py ../cavale/nouveautes.json) ;
+celles d'une version pas encore publiée ne sont pas montrées."""
 import html
 import json
 import os
 
 VERSION = "0.9.15"
 TAILLE_MO = 179
+MOTEUR = "4.7.1"
+SHA256_GODOT = "2ddec14b3a821a06bb927c844eef58d9b258c56da607da419100d5936540bca4"  # Cavale-windows-godot.zip (mise à jour du jeu)
+SHA256_ZIP = "1bbcf2573fb1f5b4c90bd216d41e8c394bf41ba9205fa4807a7e2da1f19971a2"    # Cavale-windows.zip (launcher)
 SITE = "https://cavale-nine.vercel.app"
 ZIP = "https://github.com/thoomaslef/cavale/releases/latest/download/Cavale-windows.zip"
 ZIP_GODOT = "https://github.com/thoomaslef/cavale/releases/latest/download/Cavale-windows-godot.zip"
@@ -46,6 +52,7 @@ MAPS = [
     ["forest", "Forest", "Forest", "1v1", "crépuscule", "dusk"],
     ["terrasses", "Terrasses", "Terraces", "1v1", "matin brumeux", "misty morning"],
     ["medina", "La Médina", "The Medina", "2v2", "matin", "morning"],
+    ["crash", "Crash", "Crash", "2v2", "coucher de soleil", "sunset"],
     ["bastion", "Bastion", "Bastion", "3v3", "ciel de braise", "ember sky"],
     ["samtenkul", "Castel", "Castel", "3v3", "nuit aux braseros", "night, lit by braziers"],
     ["vieux_port", "Le Vieux Port", "The Old Port", "5v5", "couchant", "sunset"],
@@ -65,7 +72,7 @@ T = {
     "og_alt": "Cavale : un rebelle au lance-roquettes face à un agent de l'Unité au Railgun",
     "genre": "Jeu de tir d'arène",
     "skip": "Aller au téléchargement",
-    "nav": [["#jeu", "Le jeu"], ["#camps", "Les camps"], ["#boutique", "Boutique"], ["#maps", "Les maps"], ["#images", "Images"],
+    "nav": [["#jeu", "Le jeu"], ["#camps", "Les camps"], ["#armes", "Armes"], ["#boutique", "Boutique"], ["#maps", "Les maps"], ["#images", "Images"],
             ["#faq", "FAQ"], ["#telecharger", "Télécharger"]],
     "nav_label": "Sections de la page", "dl_short": "Télécharger",
     "hero_alt": "Un rebelle au lance-roquettes face à un agent de l'Unité armé d'un Railgun, dans une rue de banlieue la nuit",
@@ -76,6 +83,21 @@ T = {
     "unit_alt": "Un agent de l'Unité", "unit_p": "Armure bleu marine, insigne doré, gaz lacrymo et grenades de désencerclement. L'ordre, à tout prix.",
     "res_alt": "Un membre de la Résistance", "res_h": "La Résistance",
     "res_p": "Crêtes, bandanas et armes taguées, fumigènes, cocktails Molotov et mortiers d'artifice. La rue leur appartient.",
+    "armes_h": "Le sol choisit ton arme",
+    "armes_lead": "Pas d'inventaire, pas de menu d'achat : ton arme change avec ce que tu as sous les pieds. "
+                  "Te placer, c'est déjà choisir comment tu te bats.",
+    "armes": [
+        ["roquette", "normal", "Sol normal", "Lance-roquettes", "Vise les pieds : l'explosion fait le reste, même quand tu rates de peu.",
+         ["4 roquettes", "1 toutes les 0,8 s"]],
+        ["railgun", "bleu", "Dalles bleues", "Railgun", "Un tir instantané à la lunette, du point haut. Un seul : ne le rate pas.",
+         ["1 tir", "2,5 s de recharge"]],
+        ["nova", "violet", "Dalles violettes", "Nova", "Des orbes de plasma qui rebondissent, puis explosent en grand.",
+         ["2 orbes", "gros rayon"]],
+    ],
+    "armes_plus": [["katana", "Katana", "Bondis et tranche, au corps à corps."], ["tempete", "Tempête", "Fusil d'assaut, 30 balles."]],
+    "armes_plus_p": "<strong>Et aussi à ramasser</strong>, en Binômes et dans les maps de la communauté : canon Arc, mitraillette Furet, "
+                    "sniper Faucon, pistolet Vipère, et les grenades propres à chaque camp.",
+    "news_h": "Quoi de neuf dans la {v}", "news_more": "Voir toute la liste",
     "jeu_h": "Un FPS d'arène nerveux, sans pay-to-win",
     "jeu_lead": "Sauter, planer, sprinter, rebondir sur les murs : tout se joue à l'adresse. Chaque arme dépend du sol sous tes pieds, "
                 "et la boutique ne vend que de l'apparence. Les deux camps sont strictement à égalité.",
@@ -106,7 +128,7 @@ T = {
     "maps_more_h": "+ les maps de la communauté",
     "maps_more_p": "Créées avec l'éditeur et partagées en ligne.",
     "rangs_alt": "Badges des rangs",
-    "maps_h": "Onze maps, onze ambiances",
+    "maps_h": "Douze maps, douze ambiances",
     "maps_lead": "Chaque map a son ciel et sa lumière. Et l'éditeur intégré permet de construire les tiennes.",
     "images_h": "Images", "images_lead": "Captures du jeu.",
     "shots": [["convoi", "Le Convoi à la Gare de Triage : la locomotive et son wagon de lingots", "Le Convoi · Gare de Triage"],
@@ -170,8 +192,8 @@ T = {
     "foot": "Cavale · un jeu <a href=\"{studio}\">Tommy Studio</a> · <a href=\"/confidentialite/\">Confidentialité et mentions légales</a>",
     "priv_title": "Confidentialité et mentions légales · Cavale", "priv_back": "← Retour à Cavale", "priv_path": "/confidentialite/",
     "priv_file": "confidentialite/index.html",
-    "credits": "Personnages et décors : Quaternius (CC0) · Bâtiments et décors : Kenney et KayKit (CC0) · Armes, tenues et objets : Meshy AI · Illustrations : Higgsfield · Drapeaux : flag-icons (MIT) · Polices : Inter et Archivo Black (OFL) · Moteur : Godot",
-    "ids": {"jeu": "jeu", "camps": "camps", "shop": "boutique", "maps": "maps", "images": "images", "config": "configuration", "installer": "installer",
+    "credits": "Personnages et décors : Quaternius (CC0) · Bâtiments et décors : Kenney et KayKit (CC0) · Armes, tenues et objets : Meshy AI et Tripo · Illustrations : Higgsfield · Drapeaux : flag-icons (MIT) · Polices : Inter et Barlow (OFL) · Moteur : Godot",
+    "ids": {"jeu": "jeu", "camps": "camps", "armes": "armes", "news": "nouveautes", "shop": "boutique", "maps": "maps", "images": "images", "config": "configuration", "installer": "installer",
             "faq": "faq", "telecharger": "telecharger", "priv": "confidentialite"},
 },
 "en": {
@@ -183,7 +205,7 @@ T = {
     "og_alt": "Cavale: a rebel with a rocket launcher facing a Unit officer with a Railgun",
     "genre": "Arena shooter",
     "skip": "Skip to download",
-    "nav": [["#game", "The game"], ["#factions", "Factions"], ["#shop", "Shop"], ["#maps", "Maps"], ["#screenshots", "Screenshots"],
+    "nav": [["#game", "The game"], ["#factions", "Factions"], ["#weapons", "Weapons"], ["#shop", "Shop"], ["#maps", "Maps"], ["#screenshots", "Screenshots"],
             ["#faq", "FAQ"], ["#download", "Download"]],
     "nav_label": "Page sections", "dl_short": "Download",
     "hero_alt": "A rebel with a rocket launcher facing a Unit officer armed with a Railgun, in a suburban street at night",
@@ -194,6 +216,21 @@ T = {
     "unit_alt": "A Unit officer", "unit_p": "Navy blue armor, gold badge, tear gas and stun grenades. Order, at any cost.",
     "res_alt": "A member of the Resistance", "res_h": "The Resistance",
     "res_p": "Mohawks, bandanas and tagged weapons, smoke grenades, Molotov cocktails and firework mortars. The streets belong to them.",
+    "armes_h": "The ground picks your weapon",
+    "armes_lead": "No inventory, no buy menu: your weapon changes with what's under your feet. "
+                  "Where you stand is how you fight.",
+    "armes": [
+        ["roquette", "normal", "Normal ground", "Rocket launcher", "Aim at their feet: the blast does the rest, even on a near miss.",
+         ["4 rockets", "1 every 0.8 s"]],
+        ["railgun", "bleu", "Blue tiles", "Railgun", "One instant scoped shot from the high ground. Just one: make it count.",
+         ["1 shot", "2.5 s reload"]],
+        ["nova", "violet", "Purple tiles", "Nova", "Plasma orbs that bounce, then blow up big.",
+         ["2 orbs", "wide blast"]],
+    ],
+    "armes_plus": [["katana", "Katana", "Lunge in and slice, up close."], ["tempete", "Storm", "Assault rifle, 30 rounds."]],
+    "armes_plus_p": "<strong>Also up for grabs</strong>, in Duos and on community maps: Arc cannon, Ferret SMG, "
+                    "Hawk sniper rifle, Viper pistol, and each faction's own grenades.",
+    "news_h": "What's new in {v}", "news_more": "See the full list",
     "jeu_h": "A fast arena FPS, no pay-to-win",
     "jeu_lead": "Jump, glide, sprint, bounce off walls: it's all about skill. Your weapon depends on the ground under your feet, "
                 "and the shop only sells looks. Both factions are perfectly balanced.",
@@ -224,7 +261,7 @@ T = {
     "maps_more_h": "+ community maps",
     "maps_more_p": "Built with the editor and shared online.",
     "rangs_alt": "Rank badges",
-    "maps_h": "Eleven maps, eleven moods",
+    "maps_h": "Twelve maps, twelve moods",
     "maps_lead": "Every map has its own sky and light. And the built-in editor lets you build your own.",
     "images_h": "Screenshots", "images_lead": "In-game captures.",
     "shots": [["convoi", "The Convoy at the Rail Yard: the locomotive and its wagon of gold bars", "The Convoy · Rail Yard"],
@@ -288,8 +325,8 @@ T = {
     "foot": "Cavale · a <a href=\"{studio}\">Tommy Studio</a> game · <a href=\"/en/privacy/\">Privacy and legal notice</a>",
     "priv_title": "Privacy and legal notice · Cavale", "priv_back": "← Back to Cavale", "priv_path": "/en/privacy/",
     "priv_file": "en/privacy/index.html",
-    "credits": "Characters and props: Quaternius (CC0) · Buildings and props: Kenney and KayKit (CC0) · Weapons, outfits and objects: Meshy AI · Illustrations: Higgsfield · Flags: flag-icons (MIT) · Fonts: Inter and Archivo Black (OFL) · Engine: Godot",
-    "ids": {"jeu": "game", "camps": "factions", "shop": "shop", "maps": "maps", "images": "screenshots", "config": "requirements", "installer": "install",
+    "credits": "Characters and props: Quaternius (CC0) · Buildings and props: Kenney and KayKit (CC0) · Weapons, outfits and objects: Meshy AI and Tripo · Illustrations: Higgsfield · Flags: flag-icons (MIT) · Fonts: Inter and Barlow (OFL) · Engine: Godot",
+    "ids": {"jeu": "game", "camps": "factions", "armes": "weapons", "news": "whats-new", "shop": "shop", "maps": "maps", "images": "screenshots", "config": "requirements", "installer": "install",
             "faq": "faq", "telecharger": "download", "priv": "privacy"},
 },
 }
@@ -297,6 +334,17 @@ T = {
 
 def e(s):
     return html.escape(s, quote=True)
+
+
+def _num(v):
+    return tuple(int(x) for x in v.split("."))
+
+
+def notes():
+    """Notes des versions déjà publiées, la plus récente d'abord."""
+    root = os.path.dirname(os.path.abspath(__file__))
+    with open(os.path.join(root, "nouveautes.json"), encoding="utf-8") as f:
+        return [n for n in json.load(f) if _num(n["version"]) <= _num(VERSION)]
 
 
 def fmt(s):
@@ -341,12 +389,25 @@ def page(lang):
         f'<figure><img width="64" height="64" src="/img/rangs/{f}.png" alt="" loading="lazy">'
         f'<figcaption>{e(fr if lang == "fr" else en)}</figcaption></figure>'
         for f, fr, en, n in RANGS)
+    armes = "\n      ".join(
+        f'<article class="arme {sol}"><div class="scene"><span class="dalle"></span>'
+        f'<img src="/img/armes/{img}.webp" alt="" width="900" height="480" loading="lazy" decoding="async"></div>'
+        f'<div class="txt"><span class="tag">{e(tag)}</span><h3>{e(h)}</h3><p>{e(p)}</p><ul>{"".join(f"<li>{e(c)}</li>" for c in chips)}</ul></div></article>'
+        for img, sol, tag, h, p, chips in t["armes"])
+    armes_plus = "\n      ".join(
+        f'<div class="arme-plus"><img src="/img/armes/{img}.webp" alt="" width="900" height="480" loading="lazy" decoding="async">'
+        f'<div><h3>{e(h)}</h3><p>{e(p)}</p></div></div>' for img, h, p in t["armes_plus"])
+    last = notes()[0]
+    li = [f"<li>{e(x)}</li>" for x in last[lang]]
+    news = f'<ul class="news">\n      {"".join(li[:6])}\n    </ul>'
+    if len(li) > 6:
+        news += f'\n    <details class="news-more"><summary>{e(t["news_more"])}</summary><ul class="news">{"".join(li[6:])}</ul></details>'
     shop = "\n      ".join(
         f'<figure class="legend">{picture(img + ".jpg", n + " · " + c, 600, 800)}<figcaption><span>{e(c)}</span><strong>{e(n)}</strong></figcaption></figure>'
         for img, n, c in t["shop"])
     maps = "\n      ".join(
         f'<figure>{picture(f"maps/{f}.jpg", (fr if lang == "fr" else en), 768, 432)}'
-        f'<figcaption>{e(fr if lang == "fr" else en)} <span>· {fmt_} · {e(af if lang == "fr" else ae)}</span></figcaption></figure>'
+        f'<figcaption>{e(fr if lang == "fr" else en)} <span>{fmt_} · {e(af if lang == "fr" else ae)}</span></figcaption></figure>'
         for f, fr, en, fmt_, af, ae in MAPS)
     maps += f'\n      <div class="map-more"><strong>{e(t["maps_more_h"])}</strong><span>{e(t["maps_more_p"])}</span></div>'
     shots = "\n      ".join(f'<figure>{picture(f + ".jpg", alt, 1280, 720)}<figcaption>{e(cap)}</figcaption></figure>'
@@ -386,7 +447,7 @@ def page(lang):
 <link rel="icon" type="image/png" href="/img/icone.png">
 <link rel="apple-touch-icon" href="/img/icone.png">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/archivo-black-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/barlow-condensed-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/img/hero.webp" as="image" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="/style.css">
 <script type="application/ld+json">
@@ -434,6 +495,20 @@ def page(lang):
     <div class="camps-grid">
       <div class="camp u">{picture("unite.jpg", t["unit_alt"], 600, 800)}<div><h3>{e(t["unit"])}</h3><p>{e(t["unit_p"])}</p></div></div>
       <div class="camp r">{picture("resistance.jpg", t["res_alt"], 600, 800)}<div><h3>{e(t["res_h"])}</h3><p>{e(t["res_p"])}</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="{i["armes"]}" class="armes">
+  <div class="wrap">
+    <h2>{e(t["armes_h"])}</h2>
+    <p class="lead">{e(t["armes_lead"])}</p>
+    <div class="armes-grid">
+      {armes}
+    </div>
+    <div class="armes-plus">
+      {armes_plus}
+      <p>{t["armes_plus_p"]}</p>
     </div>
   </div>
 </section>
@@ -504,6 +579,13 @@ def page(lang):
         {req}
       </table>
     </div>
+  </div>
+</section>
+
+<section id="{i["news"]}" style="padding-top:0">
+  <div class="wrap">
+    <h2>{e(fmt(t["news_h"]))}</h2>
+    {news}
   </div>
 </section>
 
@@ -648,5 +730,11 @@ if __name__ == "__main__":
         os.makedirs(os.path.dirname(path), exist_ok=True)
         open(path, "w", encoding="utf-8").write(page_priv(lang))
         print("écrit", T[lang]["priv_file"])
+    v = {"version": VERSION, "moteur": MOTEUR, "sha256": SHA256_GODOT, "url": SITE + "/#telecharger",
+         "taille_mo": TAILLE_MO, "sha256_zip": SHA256_ZIP, "notes": notes()[:3]}
+    with open(os.path.join(root, "version.json"), "w", encoding="utf-8") as f:
+        json.dump(v, f, ensure_ascii=False)
+        f.write("\n")
+    print("écrit version.json")
     open(os.path.join(root, "sitemap.xml"), "w", encoding="utf-8").write(sitemap())
     print("écrit sitemap.xml")
