@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://github.com/thoomaslef/cavale/releases/latest/download/Cavale-windows.zip"><b>⬇️ Télécharger pour Windows</b></a>
   &nbsp;·&nbsp;
-  <a href="https://cavale-nine.vercel.app">🌐 Site officiel</a>
+  <a href="https://www.tommy-studio.pro/jeux/cavale">🌐 Site officiel</a>
   &nbsp;·&nbsp;
   <a href="https://discord.gg/aj9rHRDNE">💬 Discord</a>
   &nbsp;·&nbsp;
@@ -84,11 +84,9 @@ Dans le jeu, le bouton **« Signaler un bug »** en bas de l'écran d'accueil en
 
 ## 📁 À propos de ce dépôt
 
-Ce dépôt contient la **page web du jeu**, publiée sur [cavale-nine.vercel.app](https://cavale-nine.vercel.app) :
+Les fichiers du jeu à télécharger sont attachés aux **[Releases](https://github.com/thoomaslef/cavale/releases)**. La page du jeu est sur le site de **[Tommy Studio](https://www.tommy-studio.pro/jeux/cavale)**.
 
-- `build.py` génère `index.html` (français) et `en/index.html` (anglais) ;
-- `version.json` indique la dernière version, que le jeu lit pour proposer la mise à jour ;
-- les fichiers du jeu à télécharger sont attachés aux **[Releases](https://github.com/thoomaslef/cavale/releases)**.
+L'ancienne adresse (`cavale-nine.vercel.app`) redirige vers cette page. Elle continue de fournir `version.json`, que les versions du jeu jusqu'à la 0.9.16 lisent pour se mettre à jour : **il ne faut donc pas la supprimer**.
 
 Fait avec le moteur **[Godot](https://godotengine.org)**. Personnages et décors : Quaternius (CC0) · Bâtiments et décors : Kenney et KayKit (CC0) · Armes, tenues et objets : Meshy AI · Illustrations : Higgsfield · Drapeaux : flag-icons (MIT) · Polices : Inter et Archivo Black (OFL).
 
@@ -104,6 +102,6 @@ It also has a server-run ranking (Bronze to Emerald), a shop with outfits and we
 
 **[⬇️ Download for Windows](https://github.com/thoomaslef/cavale/releases/latest/download/Cavale-windows.zip)**: extract the zip and run `Cavale.exe`. If Windows SmartScreen appears, click **More info → Run anyway**.
 
-🌐 [Website](https://cavale-nine.vercel.app/en/) · 💬 [Discord](https://discord.gg/aj9rHRDNE) · 🎮 [itch.io](https://thoomaslef.itch.io/cavale)
+🌐 [Website](https://www.tommy-studio.pro/en/games/cavale) · 💬 [Discord](https://discord.gg/aj9rHRDNE) · 🎮 [itch.io](https://thoomaslef.itch.io/cavale)
 
 <p align="center"><sub>Un jeu Tommy Studio</sub></p>

@@ -1,4 +1,2 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://cavale-nine.vercel.app/sitemap.xml
